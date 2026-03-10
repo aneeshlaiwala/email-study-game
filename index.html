@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📧 E-mail — An Introduction Quest!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --mail-blue: #4285F4;
+            --mail-red: #EA4335;
+            --mail-yellow: #FBBC05;
+            --mail-green: #34A853;
+            --mail-purple: #A259FF;
+            --mail-teal: #00BCD4;
+            --mail-orange: #FF7043;
+            --dark-bg: #0b1120;
+            --card-bg: #111d33;
+            --text-light: #eaeaea;
+            --success: #00C851;
+            --error: #ff4444;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 0; }
+        .particle { position: absolute; animation: mailFloat 18s infinite; opacity: 0.45; font-size: 1.2rem; }
+        @keyframes mailFloat {
+            0%,100% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.45; } 90% { opacity: 0.45; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+        .container { max-width: 980px; margin: 0 auto; padding: 20px; position: relative; z-index: 1; }
+        .header { text-align: center; padding: 40px 20px; margin-bottom: 30px; }
+        .header h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: clamp(1.8rem, 5vw, 3.2rem);
+            background: linear-gradient(135deg, var(--mail-blue), var(--mail-red), var(--mail-yellow), var(--mail-green));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            margin-bottom: 15px;
+            animation: glowHeader 4s ease-in-out infinite alternate;
+        }
+        @keyframes glowHeader {
+            from { filter: drop-shadow(0 0 20px rgba(66,133,244,0.5)); }
+            to { filter: drop-shadow(0 0 40px rgba(234,67,53,0.5)); }
+        }
+        .header .subtitle { font-size: 1.15rem; color: var(--mail-blue); font-weight: 600; }
+        .scoreboard { display: flex; justify-content: center; gap: 25px; margin-bottom: 30px; flex-wrap: wrap; }
+        .score-item {
+            background: linear-gradient(145deg, var(--card-bg), #1a2d48);
+            padding: 14px 28px; border-radius: 20px;
+            border: 2px solid var(--mail-blue);
+            display: flex; align-items: center; gap: 10px;
+            box-shadow: 0 5px 20px rgba(66,133,244,0.15);
+        }
+        .score-item .icon { font-size: 1.5rem; }
+        .score-item .label { font-weight: 600; color: #aaa; }
+        .score-item .value { font-family: 'Fira Code', monospace; font-size: 1.3rem; font-weight: 700; color: var(--mail-blue); }
+        .nav-tabs { display: flex; justify-content: center; gap: 8px; margin-bottom: 30px; flex-wrap: wrap; }
+        .nav-tab {
+            padding: 11px 20px; background: var(--card-bg); border: 2px solid transparent;
+            border-radius: 30px; cursor: pointer; font-family: 'Quicksand', sans-serif;
+            font-weight: 600; font-size: 0.95rem; color: var(--text-light); transition: all 0.3s ease;
+        }
+        .nav-tab:hover { border-color: var(--mail-blue); transform: translateY(-2px); }
+        .nav-tab.active {
+            background: linear-gradient(135deg, var(--mail-blue), var(--mail-green));
+            border-color: transparent; color: white;
+            box-shadow: 0 5px 20px rgba(66,133,244,0.4);
+        }
+        .section { display: none; animation: fadeIn 0.5s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .card {
+            background: linear-gradient(145deg, var(--card-bg), #1a2d48);
+            border-radius: 20px; padding: 25px; margin-bottom: 25px;
+            border: 1px solid rgba(66,133,244,0.25);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            position: relative; overflow: hidden;
+        }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+            background: linear-gradient(90deg, var(--mail-blue), var(--mail-red), var(--mail-yellow), var(--mail-green));
+        }
+        .card-title {
+            font-family: 'Fredoka One', cursive; font-size: 1.5rem;
+            color: var(--mail-blue); margin-bottom: 15px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .concept-box {
+            background: rgba(66,133,244,0.06); border-left: 4px solid var(--mail-blue);
+            padding: 20px; border-radius: 0 15px 15px 0; margin: 20px 0;
+        }
+        .concept-box h3 { color: var(--mail-teal); margin-bottom: 10px; font-size: 1.2rem; }
+        .concept-box p, .concept-box li { line-height: 1.8; }
+        .concept-box ul, .concept-box ol { margin-left: 20px; margin-top: 10px; }
+        .concept-box li { margin-bottom: 8px; }
+        .formula-box {
+            background: linear-gradient(135deg, rgba(66,133,244,0.08), rgba(52,168,83,0.08));
+            border: 2px dashed var(--mail-blue); padding: 20px; border-radius: 15px;
+            text-align: center; margin: 20px 0;
+            font-family: 'Fira Code', monospace; font-size: 1.1rem;
+        }
+        .example-box {
+            background: rgba(0,188,212,0.07); border-radius: 15px;
+            padding: 20px; margin: 20px 0; border: 1px solid rgba(0,188,212,0.3);
+        }
+        .example-title {
+            color: var(--mail-teal); font-weight: 700; margin-bottom: 10px;
+            display: flex; align-items: center; gap: 8px; font-size: 1.1rem;
+        }
+        .example-box p { line-height: 1.8; margin: 8px 0; }
+        .example-box ul, .example-box ol { margin-left: 20px; margin-top: 10px; }
+        .example-box li { margin-bottom: 6px; line-height: 1.7; }
+        .fun-fact {
+            background: linear-gradient(135deg, rgba(255,112,67,0.1), rgba(66,133,244,0.08));
+            border-radius: 15px; padding: 15px 20px; margin: 15px 0;
+            display: flex; align-items: flex-start; gap: 12px;
+            border: 1px solid rgba(255,112,67,0.3);
+        }
+        .fun-fact .emoji { font-size: 1.5rem; flex-shrink: 0; }
+        .warning-box {
+            background: linear-gradient(135deg, rgba(234,67,53,0.1), rgba(255,112,67,0.06));
+            border-left: 4px solid var(--mail-red); padding: 15px 20px;
+            border-radius: 0 15px 15px 0; margin: 20px 0;
+        }
+        .warning-box h4 { color: var(--mail-red); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .tip-box {
+            background: linear-gradient(135deg, rgba(52,168,83,0.1), rgba(0,188,212,0.06));
+            border-left: 4px solid var(--mail-green); padding: 15px 20px;
+            border-radius: 0 15px 15px 0; margin: 20px 0;
+        }
+        .tip-box h4 { color: var(--mail-green); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .comparison-table { width: 100%; border-collapse: collapse; margin: 20px 0; border-radius: 10px; overflow: hidden; }
+        .comparison-table th {
+            background: linear-gradient(135deg, var(--mail-blue), var(--mail-green));
+            padding: 12px 15px; text-align: left; font-weight: 700; color: white;
+        }
+        .comparison-table td { background: rgba(255,255,255,0.05); padding: 12px 15px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .comparison-table tr:hover td { background: rgba(66,133,244,0.08); }
+        .question-card {
+            background: linear-gradient(145deg, var(--card-bg), #1a2d48);
+            border-radius: 20px; padding: 25px; margin-bottom: 25px;
+            border: 2px solid rgba(66,133,244,0.25); transition: all 0.3s ease;
+        }
+        .question-card.correct { border-color: var(--success); box-shadow: 0 0 30px rgba(0,200,81,0.3); }
+        .question-card.incorrect { border-color: var(--error); box-shadow: 0 0 30px rgba(255,68,68,0.3); }
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--mail-blue), var(--mail-green));
+            color: white; padding: 5px 15px; border-radius: 20px;
+            font-weight: 700; margin-bottom: 15px; font-size: 0.9rem;
+        }
+        .question-text { font-size: 1.1rem; line-height: 1.7; margin-bottom: 20px; }
+        .question-text strong { color: var(--mail-blue); }
+        .options { display: grid; gap: 12px; }
+        .option {
+            display: flex; align-items: center; gap: 12px;
+            padding: 15px 20px; background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1); border-radius: 12px;
+            cursor: pointer; transition: all 0.3s ease;
+        }
+        .option:hover:not(.disabled) { background: rgba(66,133,244,0.12); border-color: var(--mail-blue); transform: translateX(5px); }
+        .option.correct-answer { background: rgba(0,200,81,0.2); border-color: var(--success); }
+        .option.wrong-answer { background: rgba(255,68,68,0.2); border-color: var(--error); }
+        .option.disabled { cursor: not-allowed; opacity: 0.7; }
+        .option-letter {
+            width: 35px; height: 35px; background: rgba(255,255,255,0.1);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-weight: 700; flex-shrink: 0;
+        }
+        .option.correct-answer .option-letter { background: var(--success); }
+        .option.wrong-answer .option-letter { background: var(--error); }
+        .feedback { margin-top: 20px; padding: 20px; border-radius: 15px; display: none; animation: slideIn 0.4s ease; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .feedback.show { display: block; }
+        .feedback.correct { background: linear-gradient(135deg, rgba(0,200,81,0.12), rgba(0,168,68,0.12)); border: 1px solid var(--success); }
+        .feedback.incorrect { background: linear-gradient(135deg, rgba(255,68,68,0.12), rgba(200,50,50,0.12)); border: 1px solid var(--error); }
+        .feedback-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-weight: 700; font-size: 1.2rem; }
+        .feedback.correct .feedback-header { color: var(--success); }
+        .feedback.incorrect .feedback-header { color: var(--error); }
+        .highlight { color: var(--mail-blue); font-weight: 700; }
+        .highlight-red { color: var(--mail-red); }
+        .highlight-green { color: var(--mail-green); }
+        .highlight-purple { color: var(--mail-purple); }
+        .highlight-orange { color: var(--mail-orange); }
+        .sub-nav { display: flex; gap: 8px; margin-bottom: 25px; flex-wrap: wrap; justify-content: center; }
+        .sub-nav-btn {
+            padding: 10px 16px; background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(66,133,244,0.3); border-radius: 25px;
+            cursor: pointer; font-family: 'Quicksand', sans-serif;
+            font-weight: 600; font-size: 0.85rem; color: var(--text-light); transition: all 0.3s ease;
+        }
+        .sub-nav-btn:hover { background: rgba(66,133,244,0.12); border-color: var(--mail-blue); }
+        .sub-nav-btn.active { background: var(--mail-blue); border-color: var(--mail-blue); color: white; }
+        .learn-section { display: none; }
+        .learn-section.active { display: block; }
+        .tf-options { display: flex; gap: 15px; justify-content: center; margin-top: 15px; }
+        .tf-btn {
+            padding: 12px 30px; border: 2px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05); border-radius: 30px;
+            color: var(--text-light); font-weight: 700; font-size: 1rem;
+            cursor: pointer; transition: all 0.3s ease; font-family: 'Quicksand', sans-serif;
+        }
+        .tf-btn:hover:not(.disabled) { background: rgba(66,133,244,0.15); border-color: var(--mail-blue); }
+        .tf-btn.correct-tf { background: rgba(0,200,81,0.3); border-color: var(--success); }
+        .tf-btn.wrong-tf { background: rgba(255,68,68,0.3); border-color: var(--error); }
+        .tf-btn.disabled { cursor: not-allowed; opacity: 0.7; }
+        .odd-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 15px 0; }
+        .odd-option {
+            padding: 15px; background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.15); border-radius: 12px;
+            cursor: pointer; text-align: center; font-weight: 600; transition: all 0.3s ease;
+        }
+        .odd-option:hover:not(.disabled) { background: rgba(66,133,244,0.12); border-color: var(--mail-blue); }
+        .odd-option.correct-odd { background: rgba(0,200,81,0.25); border-color: var(--success); }
+        .odd-option.wrong-odd { background: rgba(255,68,68,0.2); border-color: var(--error); }
+        .odd-option.disabled { cursor: not-allowed; opacity: 0.8; }
+        .inline-answer { display: inline-flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+        .inline-input {
+            background: rgba(255,255,255,0.1); border: 2px solid rgba(66,133,244,0.5);
+            border-radius: 8px; padding: 8px 15px; font-size: 1rem;
+            color: var(--text-light); font-family: 'Fira Code', monospace; width: 200px; text-align: center;
+        }
+        .inline-input:focus { outline: none; border-color: var(--mail-blue); }
+        .check-inline {
+            padding: 8px 15px; background: var(--mail-blue); border: none; border-radius: 8px;
+            color: white; font-weight: 700; cursor: pointer; transition: all 0.3s ease;
+        }
+        .check-inline:hover { transform: scale(1.05); }
+        .inline-feedback { margin-left: 10px; font-weight: 700; }
+        .def-category { margin-bottom: 30px; }
+        .def-category-title { color: var(--mail-teal); font-size: 1.3rem; font-weight: 700; padding-bottom: 10px; margin-bottom: 15px; border-bottom: 2px solid rgba(0,188,212,0.3); }
+        .definition-box {
+            background: linear-gradient(145deg, rgba(66,133,244,0.06), rgba(0,188,212,0.04));
+            border-left: 4px solid var(--mail-blue); border-radius: 0 12px 12px 0;
+            padding: 15px 20px; margin: 12px 0; transition: all 0.3s ease;
+        }
+        .definition-box:hover { background: linear-gradient(145deg, rgba(66,133,244,0.12), rgba(0,188,212,0.08)); transform: translateX(5px); }
+        .def-term { color: var(--mail-blue); font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+        .def-term::before { content: '📧'; font-size: 0.9rem; }
+        .def-meaning { line-height: 1.8; color: var(--text-light); }
+        .def-meaning strong { color: var(--mail-orange); }
+        .cheat-card { background: linear-gradient(145deg, #1a2d48, var(--card-bg)); border: 2px solid var(--mail-blue); }
+        .cheat-card::before { background: linear-gradient(90deg, var(--mail-blue), var(--mail-red), var(--mail-yellow), var(--mail-green)); }
+        .cheat-item { background: rgba(66,133,244,0.06); border-radius: 12px; padding: 15px; margin: 15px 0; border: 1px solid rgba(66,133,244,0.25); }
+        .cheat-item h4 { color: var(--mail-blue); margin-bottom: 8px; font-size: 1.1rem; }
+        .cheat-item code { background: rgba(0,0,0,0.3); padding: 3px 8px; border-radius: 5px; font-family: 'Fira Code', monospace; color: var(--mail-teal); }
+        .progress-container { margin: 20px 0; }
+        .progress-bar { height: 12px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, var(--mail-blue), var(--mail-green), var(--mail-teal)); border-radius: 10px; transition: width 0.5s ease; }
+        .progress-text { text-align: center; margin-top: 10px; font-weight: 600; color: #aaa; }
+        .print-btn {
+            position: fixed; bottom: 20px; right: 20px;
+            background: var(--mail-purple); color: white;
+            border: none; padding: 12px 20px; border-radius: 30px;
+            cursor: pointer; font-weight: 700; z-index: 100;
+            box-shadow: 0 5px 20px rgba(162,89,255,0.4);
+        }
+        .print-btn:hover { transform: scale(1.05); }
+        /* Email Address Visual */
+        .email-visual {
+            background: rgba(0,0,0,0.3); border-radius: 15px; padding: 25px; margin: 20px 0; text-align: center;
+            font-family: 'Fira Code', monospace; font-size: 1.3rem;
+        }
+        .email-visual .username { color: var(--mail-green); text-decoration: underline; }
+        .email-visual .at-symbol { color: var(--mail-red); font-weight: 700; font-size: 1.5rem; }
+        .email-visual .domain { color: var(--mail-blue); text-decoration: underline; }
+        .email-label { font-size: 0.85rem; margin-top: 8px; }
+        /* Emoticon Table */
+        .emote-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin: 15px 0; }
+        .emote-item { background: rgba(255,255,255,0.05); border-radius: 10px; padding: 12px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+        .emote-item .emote-code { font-family: 'Fira Code', monospace; font-size: 1.3rem; color: var(--mail-yellow); margin-bottom: 5px; }
+        .emote-item .emote-meaning { font-size: 0.9rem; color: #bbb; }
+                .game-question { display:none; }
+                .game-question.active { display:block; }
+        .btn { padding: 12px 30px; border: none; border-radius: 30px; font-family: 'Quicksand', sans-serif; font-weight: 700; font-size: 1rem; cursor: pointer; transition: all 0.3s ease; display: inline-flex; align-items: center; gap: 8px; }
+        .btn-primary { background: linear-gradient(135deg, var(--mail-blue), var(--mail-green)); color: white; box-shadow: 0 5px 20px rgba(66,133,244,0.4); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(66,133,244,0.5); }
+        @media print { .print-btn, .nav-tabs, .scoreboard, .particles { display: none !important; } .section { display: block !important; } body { background: white; color: black; } }
+        @media (max-width: 600px) {
+            .container { padding: 10px; } .card, .question-card { padding: 15px; }
+            .scoreboard { gap: 12px; } .score-item { padding: 10px 18px; }
+            .nav-tab { padding: 9px 14px; font-size: 0.85rem; }
+            .sub-nav-btn { padding: 8px 12px; font-size: 0.8rem; }
+            .odd-options { grid-template-columns: 1fr; }
+            .emote-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <button class="print-btn" onclick="window.print()">🖨️ Print</button>
+    <div class="container">
+        <header class="header">
+            <h1>📧 E-mail — An Introduction</h1>
+            <p class="subtitle">Ch 9 — Master the Inbox! Send, Receive & Ace It! 💌✨</p>
+        </header>
+        <div class="scoreboard">
+            <div class="score-item"><span class="icon">⭐</span><span class="label">XP:</span><span class="value" id="xp-points">0</span></div>
+            <div class="score-item"><span class="icon">🎯</span><span class="label">Accuracy:</span><span class="value" id="accuracy">0%</span></div>
+            <div class="score-item"><span class="icon">🔥</span><span class="label">Streak:</span><span class="value" id="streak">0</span></div>
+        </div>
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-section="learn">📚 Learn</button>
+            <button class="nav-tab" data-section="definitions">📖 Definitions</button>
+            <button class="nav-tab" data-section="cheatsheet">🗝️ Cheat Sheet</button>
+            <button class="nav-tab" data-section="oddone">🔍 Odd One Out</button>
+            <button class="nav-tab" data-section="mcq">🎮 MCQ Challenge</button>
+            <button class="nav-tab" data-section="practice">✏️ Practice Arena</button>
+            <button class="nav-tab" data-section="adventure">🏰 Inbox Quest</button>
+        </nav>
+
+        <!-- ===== LEARN SECTION ===== -->
+        <section class="section active" id="learn">
+            <div class="sub-nav">
+                <button class="sub-nav-btn active" data-learn="email">📧 E-mail</button>
+                <button class="sub-nav-btn" data-learn="address">📮 E-mail Address</button>
+                <button class="sub-nav-btn" data-learn="create">🆕 Create Account</button>
+                <button class="sub-nav-btn" data-learn="compose">✍️ Compose & Send</button>
+                <button class="sub-nav-btn" data-learn="folders">📁 Folders</button>
+                <button class="sub-nav-btn" data-learn="login">🔑 Login/Logout</button>
+                <button class="sub-nav-btn" data-learn="emoticons">😊 Emoticons</button>
+                <button class="sub-nav-btn" data-learn="acronyms">🔤 Acronyms</button>
+            </div>
+
+            <!-- EMAIL INTRO -->
+            <div class="learn-section active" id="learn-email">
+                <div class="card">
+                    <h2 class="card-title">📧 What is E-mail?</h2>
+                    <div class="concept-box">
+                        <h3>E-mail — Electronic Mail</h3>
+                        <p>An <strong class="highlight">electronic mail or e-mail</strong> can be defined as the process of exchanging messages electronically through a communication network by using the computer.</p>
+                        <p style="margin-top:10px;">Apart from text messages, we can share <strong>documents, multimedia files, images, audio, video,</strong> and <strong>program files</strong> by using e-mail.</p>
+                        <p style="margin-top:10px;">To use e-mail services, a user must <strong>register with any of the e-mail service providers</strong>.</p>
+                    </div>
+                    <div class="formula-box">
+                        <strong>E-mail = <span class="highlight">Electronic Mail</span> = Exchanging messages electronically via computer 💻</strong>
+                    </div>
+
+                    <div class="example-box">
+                        <div class="example-title">⭐ Features of E-mail</div>
+                        <ul>
+                            <li>📨 Send and receive messages <strong>quickly</strong> to anyone around the world</li>
+                            <li>📎 <strong>Attach files</strong> like documents, pictures, and videos (MIME type of files)</li>
+                            <li>📋 Store and organise <strong>email addresses</strong> of friends, family, and contacts</li>
+                            <li>🗂️ Organise your emails into different <strong>categories or topics</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="fun-fact">
+                        <span class="emoji">💡</span>
+                        <div><strong>Clickipedia!</strong><br><strong>MIME (Multipurpose Internet Mail Extension)</strong> is an Internet standard to expand the capabilities of e-mail. It was invented by Bell Communications in 1991 to send audio, video, images, and application programs as attachments in e-mail.</div>
+                    </div>
+
+                    <div class="example-box" style="border-color: rgba(52,168,83,0.4);">
+                        <div class="example-title" style="color: var(--mail-green);">✅ Advantages of E-mail</div>
+                        <ul>
+                            <li>Can be sent <strong>anytime</strong> and from <strong>anywhere</strong> in the world</li>
+                            <li>Can be sent to <strong>many people at the same time</strong></li>
+                            <li>Can be easily <strong>forwarded</strong> without retyping the message</li>
+                            <li>Sending is <strong>much faster</strong> than traditional postal mail</li>
+                            <li>If it doesn't reach its destination, the mail server <strong>automatically tries to send it again</strong></li>
+                            <li>If delivery fails, the sender receives a <strong>message explaining the reason</strong></li>
+                        </ul>
+                    </div>
+
+                    <div class="fun-fact">
+                        <span class="emoji">🎮</span>
+                        <div><strong>Think of it like Sending Items in Roblox!</strong><br>Just like how you can trade items to friends instantly in Roblox — no matter where they are — email lets you send messages, photos, and files to anyone on the planet in seconds! And just like how Roblox notifies you if a trade fails, email servers tell you if your message couldn't be delivered! 📬</div>
+                    </div>
+
+                    <div class="tip-box">
+                        <h4>💡 Important!</h4>
+                        <p>You <strong>must have an Internet connection</strong> to send and receive e-mails.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EMAIL ADDRESS -->
+            <div class="learn-section" id="learn-address">
+                <div class="card">
+                    <h2 class="card-title">📮 E-mail Address</h2>
+                    <div class="concept-box">
+                        <h3>What is an E-mail Address?</h3>
+                        <p>You need an <strong>electronic address</strong> to send and receive e-mails. This is called an <strong class="highlight">e-mail address</strong>. Each e-mail address is <strong>unique</strong> for each user.</p>
+                    </div>
+                    <div class="email-visual">
+                        <span class="username">orangeeducation123</span><span class="at-symbol">@</span><span class="domain">gmail.com</span>
+                        <div class="email-label">
+                            <span style="color:var(--mail-green);">↑ Username</span> &nbsp;&nbsp;&nbsp;
+                            <span style="color:var(--mail-red);">↑ @ (at)</span> &nbsp;&nbsp;&nbsp;
+                            <span style="color:var(--mail-blue);">↑ Domain Name</span>
+                        </div>
+                    </div>
+                    <div class="concept-box">
+                        <h3>Two Parts of an E-mail Address</h3>
+                        <p>An email address always has the same form — a <strong>username</strong> and a <strong>domain name</strong> — separated by the <strong>@ (at)</strong> symbol.</p>
+                        <ul>
+                            <li><strong class="highlight-green">Username</strong> — The part <strong>before</strong> the @ symbol. It is <strong>unique to every individual</strong></li>
+                            <li><strong class="highlight">Domain Name</strong> — The part <strong>after</strong> the @ symbol. It is common to all individuals using a particular server or network</li>
+                        </ul>
+                    </div>
+                    <div class="fun-fact">
+                        <span class="emoji">📬</span>
+                        <div><strong>Clickipedia!</strong><br>The first person to send an e-mail across a network was <strong>Ray Tomlinson</strong>. He used the <strong>"@" sign</strong> to separate the name of the user and the domain name. So next time you type @, thank Ray! 😄</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CREATE ACCOUNT -->
+            <div class="learn-section" id="learn-create">
+                <div class="card">
+                    <h2 class="card-title">🆕 Creating an E-mail Account</h2>
+                    <div class="concept-box">
+                        <h3>Free E-mail Service Providers</h3>
+                        <p>There are various websites that give e-mail services <strong>free of cost</strong>. Some of them are <strong>Gmail, Yahoo, Rediffmail, Outlook</strong>, etc. Gmail is the most common general-purpose and free e-mail service provider.</p>
+                    </div>
+                    <div class="example-box">
+                        <div class="example-title">📝 Steps to Create a Gmail Account</div>
+                        <ol>
+                            <li>Type the URL <strong>www.gmail.com</strong> in the browser's address bar and press Enter</li>
+                            <li>Select the <strong>Create account</strong> option</li>
+                            <li>Click on <strong>"For my personal use"</strong> (or "For work or my business" for business)</li>
+                            <li>Type your <strong>name</strong> and click <strong>Next</strong></li>
+                            <li>Enter your <strong>birthday and gender</strong> and click <strong>Next</strong></li>
+                            <li>Choose or create your own <strong>email address</strong> and click <strong>Next</strong></li>
+                            <li>Create a <strong>strong password</strong> and click <strong>Next</strong></li>
+                            <li>Enter your parent's <strong>mobile number</strong> (with permission) and click <strong>Next</strong></li>
+                            <li>Enter the <strong>verification code</strong> received on the mobile number and click <strong>Next</strong></li>
+                            <li>Read the privacy and terms carefully. Click on <strong>"I agree"</strong></li>
+                        </ol>
+                    </div>
+                    <div class="fun-fact">
+                        <span class="emoji">🔑</span>
+                        <div><strong>Clickipedia!</strong><br>A password must be a minimum of <strong>8 characters</strong> with a combination of alphabet, numbers, and special characters. You should <strong>always remember your password</strong>!</div>
+                    </div>
+                    <div class="tip-box">
+                        <h4>📱 Recovery Tip!</h4>
+                        <p>In case you forget your password, the <strong>mobile number</strong> you entered during signup will help you to <strong>reset your password</strong>. You can also add a <strong>recovery email address</strong>!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COMPOSE & SEND -->
+            <div class="learn-section" id="learn-compose">
+                <div class="card">
+                    <h2 class="card-title">✍️ Composing & Sending an E-mail</h2>
+                    <div class="concept-box">
+                        <h3>Steps to Send an Email</h3>
+                        <ol>
+                            <li>Click on the <strong>Compose</strong> button on the top left corner of your web browser</li>
+                            <li>The <strong>New Message</strong> window opens on the screen</li>
+                            <li>Fill in the fields (To, Cc, Bcc, Subject)</li>
+                            <li>Type your email in the <strong>main white body</strong> of the New Message window</li>
+                            <li>Click the <strong>Send</strong> button to send the email!</li>
+                        </ol>
+                    </div>
+
+                    <h3 style="color: var(--mail-teal); margin: 20px 0 15px;">📋 Fields in the New Message Window</h3>
+                    <table class="comparison-table">
+                        <tr><th>Field</th><th>Full Form</th><th>Purpose</th></tr>
+                        <tr><td><strong>To</strong></td><td>—</td><td>Type the <strong>recipient's email address</strong>. Multiple addresses separated by comma.</td></tr>
+                        <tr><td><strong>Cc</strong></td><td>Carbon Copy</td><td>Send a <strong>copy</strong> of the email to others. All recipients can see the Cc addresses.</td></tr>
+                        <tr><td><strong>Bcc</strong></td><td>Blind Carbon Copy</td><td>Send a copy <strong>secretly</strong> — other recipients <strong>cannot see</strong> the Bcc addresses.</td></tr>
+                        <tr><td><strong>Subject</strong></td><td>—</td><td>A <strong>one-line introduction</strong> about the purpose of the email.</td></tr>
+                    </table>
+
+                    <div class="tip-box">
+                        <h4>📎 Attachments!</h4>
+                        <p>You can attach a file by clicking on the <strong>Attach files</strong> button 📎 at the bottom of the New Message window. If attachments are more than <strong>25MB</strong>, Gmail will upload them to <strong>Google Drive</strong> and share the link.</p>
+                    </div>
+
+                    <div class="fun-fact">
+                        <span class="emoji">🤔</span>
+                        <div><strong>Cc vs Bcc — What's the diff?</strong><br>Think of it like a group chat! <strong>Cc</strong> is like adding people to a group chat — everyone can see who's in it. <strong>Bcc</strong> is like sending a message to people privately — nobody knows who else got it! It's the "secret" copy! 🤫</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOLDERS -->
+            <div class="learn-section" id="learn-folders">
+                <div class="card">
+                    <h2 class="card-title">📁 Common E-mail Folders</h2>
+                    <div class="example-box">
+                        <div class="example-title">📥 Inbox</div>
+                        <p>The folder where all e-mails that you have <strong>received from others</strong> are stored. The number next to Inbox shows <strong>unread emails</strong>. Unread emails appear in <strong>bold</strong>.</p>
+                    </div>
+                    <div class="example-box" style="border-color: rgba(66,133,244,0.4);">
+                        <div class="example-title" style="color: var(--mail-blue);">📤 Sent</div>
+                        <p>The folder where all e-mails that you <strong>send to others</strong> are stored.</p>
+                    </div>
+                    <div class="example-box" style="border-color: rgba(255,112,67,0.4);">
+                        <div class="example-title" style="color: var(--mail-orange);">📦 Outbox</div>
+                        <p>The folder where all <strong>outgoing e-mails are temporarily stored</strong>. Once all the e-mails have been sent, the Outbox folder gets empty.</p>
+                    </div>
+                    <div class="example-box" style="border-color: rgba(234,67,53,0.4);">
+                        <div class="example-title" style="color: var(--mail-red);">🚫 Spam</div>
+                        <p>The folder where all <strong>unwanted incoming e-mails</strong> are stored so that they stay out of the Inbox. Unwanted email is also known as <strong class="highlight-red">Junk Mail</strong>.</p>
+                    </div>
+                    <div class="example-box" style="border-color: rgba(162,89,255,0.4);">
+                        <div class="example-title" style="color: var(--mail-purple);">🗑️ Trash</div>
+                        <p>The folder where all <strong>deleted e-mails</strong> are stored for a defined time period. The e-mail will only be <strong>permanently deleted</strong> if you delete it from the Trash folder.</p>
+                    </div>
+                    <div class="fun-fact">
+                        <span class="emoji">💡</span>
+                        <div><strong>Clickipedia!</strong><br>Inbox is the section where all your emails are stored <strong>until you move them to a different folder or delete them</strong>.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOGIN/LOGOUT -->
+            <div class="learn-section" id="learn-login">
+                <div class="card">
+                    <h2 class="card-title">🔑 Logging In & Logging Out</h2>
+                    <div class="example-box">
+                        <div class="example-title">🔓 Logging In (Sign In)</div>
+                        <p><strong>Logging In</strong> (or sign in) is the process of accessing your e-mail account by providing the <strong>username and password</strong>.</p>
+                        <ol>
+                            <li>Double-click on the <strong>Web browser</strong> icon</li>
+                            <li>Type <strong>www.gmail.com</strong> in the address bar and press <strong>Enter</strong></li>
+                            <li>Enter the <strong>username</strong> of your e-mail address</li>
+                            <li>Click on the <strong>Next</strong> button</li>
+                            <li>Enter your <strong>password</strong> and click on the <strong>Next</strong> button</li>
+                        </ol>
+                    </div>
+                    <div class="example-box" style="border-color: rgba(234,67,53,0.4);">
+                        <div class="example-title" style="color: var(--mail-red);">🔒 Logging Out (Sign Out)</div>
+                        <p>You should <strong>always close your e-mail account</strong> after checking e-mails. This is known as <strong>Sign out or Logout</strong>. This is very important so that no one else can read your e-mails or send unwanted e-mails from your account!</p>
+                        <ol>
+                            <li>Click on your <strong>account name icon</strong> on the top right corner</li>
+                            <li>Click on the <strong>Sign out</strong> button</li>
+                        </ol>
+                    </div>
+                    <div class="warning-box">
+                        <h4>⚠️ Always Sign Out!</h4>
+                        <p>If you forget to sign out on a shared computer, someone else could <strong>read your emails</strong> or <strong>send messages pretending to be you</strong>! Always sign out when you're done. It's like locking your diary! 🔐</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- EMOTICONS -->
+            <div class="learn-section" id="learn-emoticons">
+                <div class="card">
+                    <h2 class="card-title">😊 Emoticons</h2>
+                    <div class="concept-box">
+                        <h3>What are Emoticons?</h3>
+                        <p>During e-mail communication, people may not be face-to-face. So facial expressions cannot be conveyed. To overcome this, <strong class="highlight">emoticons</strong> were developed.</p>
+                        <p style="margin-top:10px;">The term <strong>emoticon</strong> is an abbreviation for <strong>"emotion icon"</strong>. They represent your facial expressions, help convey your mood, and save typing time.</p>
+                    </div>
+                    <h3 style="color: var(--mail-yellow); margin: 20px 0 15px;">🎭 Common Emoticons</h3>
+                    <div class="emote-grid">
+                        <div class="emote-item"><div class="emote-code">:)</div><div class="emote-meaning">Happy</div></div>
+                        <div class="emote-item"><div class="emote-code">:(</div><div class="emote-meaning">Sad</div></div>
+                        <div class="emote-item"><div class="emote-code">=O</div><div class="emote-meaning">Surprised</div></div>
+                        <div class="emote-item"><div class="emote-code">:O</div><div class="emote-meaning">Shouting</div></div>
+                        <div class="emote-item"><div class="emote-code">:'(</div><div class="emote-meaning">Crying</div></div>
+                        <div class="emote-item"><div class="emote-code">:D</div><div class="emote-meaning">Laughing</div></div>
+                        <div class="emote-item"><div class="emote-code">:))</div><div class="emote-meaning">Very Happy</div></div>
+                        <div class="emote-item"><div class="emote-code">:@</div><div class="emote-meaning">Angry</div></div>
+                        <div class="emote-item"><div class="emote-code">:I</div><div class="emote-meaning">No Expression</div></div>
+                        <div class="emote-item"><div class="emote-code">|-)</div><div class="emote-meaning">Sleepy</div></div>
+                        <div class="emote-item"><div class="emote-code">(-_-)zzz</div><div class="emote-meaning">Sleeping</div></div>
+                        <div class="emote-item"><div class="emote-code">:$</div><div class="emote-meaning">Embarrassed</div></div>
+                    </div>
+                    <div class="fun-fact">
+                        <span class="emoji">🙂</span>
+                        <div><strong>Clickipedia!</strong><br>The first two emoticons used by their introducer, <strong>Scott Fahlman</strong>, were <strong>:-)</strong> depicting a smiling face and <strong>:-(</strong> depicting a sad face. Now we have thousands of emojis! 🎉</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACRONYMS -->
+            <div class="learn-section" id="learn-acronyms">
+                <div class="card">
+                    <h2 class="card-title">🔤 Acronyms</h2>
+                    <div class="concept-box">
+                        <h3>What are Acronyms?</h3>
+                        <p>An <strong class="highlight">acronym</strong> is a word formed from the <strong>initial letters of a multi-word name</strong>. It may be an abbreviation like <strong>HTML</strong> (Hyper Text Markup Language) or more than one letter from some words like <strong>COBOL</strong> (COmmon Business Oriented Language).</p>
+                        <p style="margin-top:10px;">Acronyms work like <strong>shorthand</strong> for Internet users as it saves typing time.</p>
+                    </div>
+                    <h3 style="color: var(--mail-teal); margin: 20px 0 15px;">📋 Common Internet Acronyms</h3>
+                    <table class="comparison-table">
+                        <tr><th>Acronym</th><th>Meaning</th></tr>
+                        <tr><td><strong>LOL</strong></td><td>Laughing Out Loud</td></tr>
+                        <tr><td><strong>CU</strong></td><td>See You</td></tr>
+                        <tr><td><strong>CUL8R</strong></td><td>See You Later</td></tr>
+                        <tr><td><strong>BTW</strong></td><td>By The Way</td></tr>
+                        <tr><td><strong>FAQ</strong></td><td>Frequently Asked Questions</td></tr>
+                        <tr><td><strong>K</strong></td><td>OK</td></tr>
+                        <tr><td><strong>F9</strong></td><td>Fine</td></tr>
+                        <tr><td><strong>Pls</strong></td><td>Please</td></tr>
+                        <tr><td><strong>Gr8</strong></td><td>Great</td></tr>
+                        <tr><td><strong>Abt</strong></td><td>About</td></tr>
+                        <tr><td><strong>ASAP</strong></td><td>As Soon As Possible</td></tr>
+                        <tr><td><strong>4ever</strong></td><td>Forever</td></tr>
+                    </table>
+                    <div class="fun-fact">
+                        <span class="emoji">⌨️</span>
+                        <div><strong>Gen Alpha already knows these! fr fr no cap 💀</strong><br>Acronyms aren't new — people have been shortening messages since SMS days! LOL, BTW, and ASAP became popular because typing on old phones was super slow. Now we use even MORE shortcuts like "imo" (in my opinion) and "ngl" (not gonna lie)!</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== DEFINITIONS ===== -->
+        <section class="section" id="definitions">
+            <div class="card">
+                <h2 class="card-title">📖 Key Definitions</h2>
+                <div class="def-category">
+                    <div class="def-category-title">📧 E-mail Basics</div>
+                    <div class="definition-box"><div class="def-term">E-mail (Electronic Mail)</div><div class="def-meaning">The process of <strong>exchanging messages electronically</strong> through a communication network by using the computer.</div></div>
+                    <div class="definition-box"><div class="def-term">E-mail Address</div><div class="def-meaning">A <strong>unique electronic address</strong> used to send and receive e-mails. Consists of a username + @ + domain name.</div></div>
+                    <div class="definition-box"><div class="def-term">Username</div><div class="def-meaning">The part of the email address <strong>before the @ symbol</strong>. It is unique to every individual.</div></div>
+                    <div class="definition-box"><div class="def-term">Domain Name</div><div class="def-meaning">The part of the email address <strong>after the @ symbol</strong>. It represents the mail server or service provider.</div></div>
+                    <div class="definition-box"><div class="def-term">MIME</div><div class="def-meaning"><strong>Multipurpose Internet Mail Extension</strong>. An Internet standard to send audio, video, images, and programs as email attachments. Invented by Bell Communications in 1991.</div></div>
+                </div>
+                <div class="def-category">
+                    <div class="def-category-title">📋 Compose Window Fields</div>
+                    <div class="definition-box"><div class="def-term">To</div><div class="def-meaning">The field where you type the <strong>recipient's email address</strong>.</div></div>
+                    <div class="definition-box"><div class="def-term">Cc (Carbon Copy)</div><div class="def-meaning">Used to send a <strong>copy of the email to others</strong>. All recipients can see the Cc addresses.</div></div>
+                    <div class="definition-box"><div class="def-term">Bcc (Blind Carbon Copy)</div><div class="def-meaning">Used to send a copy <strong>secretly</strong>. Other recipients <strong>cannot see</strong> the Bcc addresses.</div></div>
+                    <div class="definition-box"><div class="def-term">Subject</div><div class="def-meaning">A <strong>one-line introduction</strong> about the purpose of the email.</div></div>
+                    <div class="definition-box"><div class="def-term">Attachment</div><div class="def-meaning">A file (document, image, video) <strong>sent along with the email</strong> by clicking the Attach files button.</div></div>
+                </div>
+                <div class="def-category">
+                    <div class="def-category-title">📁 E-mail Folders</div>
+                    <div class="definition-box"><div class="def-term">Inbox</div><div class="def-meaning">Folder where all <strong>received emails</strong> are stored.</div></div>
+                    <div class="definition-box"><div class="def-term">Sent</div><div class="def-meaning">Folder where all <strong>emails you sent to others</strong> are stored.</div></div>
+                    <div class="definition-box"><div class="def-term">Outbox</div><div class="def-meaning">Folder where <strong>outgoing emails are temporarily stored</strong> before being sent.</div></div>
+                    <div class="definition-box"><div class="def-term">Spam (Junk Mail)</div><div class="def-meaning">Folder where <strong>unwanted incoming emails</strong> are stored to keep Inbox clean.</div></div>
+                    <div class="definition-box"><div class="def-term">Trash</div><div class="def-meaning">Folder where <strong>deleted emails</strong> are stored for a defined time before permanent deletion.</div></div>
+                </div>
+                <div class="def-category">
+                    <div class="def-category-title">🔑 Account Actions</div>
+                    <div class="definition-box"><div class="def-term">Logging In (Sign In)</div><div class="def-meaning">The process of <strong>accessing your email account</strong> by providing your username and password.</div></div>
+                    <div class="definition-box"><div class="def-term">Logging Out (Sign Out)</div><div class="def-meaning">The process of <strong>closing your email account</strong> so no one else can access it.</div></div>
+                </div>
+                <div class="def-category">
+                    <div class="def-category-title">😊 Communication Shortcuts</div>
+                    <div class="definition-box"><div class="def-term">Emoticons</div><div class="def-meaning">Combinations of keyboard symbols used to <strong>represent facial expressions</strong> in electronic communication. Short for "emotion icon".</div></div>
+                    <div class="definition-box"><div class="def-term">Acronyms</div><div class="def-meaning">Short forms created using the <strong>first letters of a group of words</strong>. Used in online communication to save time.</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CHEAT SHEET ===== -->
+        <section class="section" id="cheatsheet">
+            <div class="card cheat-card">
+                <h2 class="card-title">🗝️ Quick Revision Cheat Sheet</h2>
+                <div class="cheat-item"><h4>📧 E-mail</h4><p>= Electronic Mail. Process of exchanging messages electronically. Can also send <code>documents, images, audio, video</code>.</p></div>
+                <div class="cheat-item"><h4>📮 E-mail Address</h4><p><code>username</code> + <code>@</code> + <code>domain name</code>. Username = unique for each user. Domain = mail server. Ray Tomlinson introduced the @ symbol!</p></div>
+                <div class="cheat-item"><h4>✅ Advantages</h4><p>Fast | Send to many | Forward easily | Auto-retry on failure | Get notification if not delivered.</p></div>
+                <div class="cheat-item"><h4>📋 Compose Fields</h4><p><code>To</code> = recipient | <code>Cc</code> = Carbon Copy (visible to all) | <code>Bcc</code> = Blind Carbon Copy (hidden) | <code>Subject</code> = one-line intro.</p></div>
+                <div class="cheat-item"><h4>📁 5 Folders</h4><p><code>Inbox</code> = received mail | <code>Sent</code> = sent mail | <code>Outbox</code> = temporarily stored outgoing | <code>Spam</code> = junk/unwanted | <code>Trash</code> = deleted.</p></div>
+                <div class="cheat-item"><h4>🔑 Login / Logout</h4><p>Login = enter username + password to access. Logout = ALWAYS sign out to protect your account!</p></div>
+                <div class="cheat-item"><h4>😊 Emoticons</h4><p>= Emotion Icons. Represent facial expressions. :) = Happy, :( = Sad, :D = Laughing. Introduced by Scott Fahlman.</p></div>
+                <div class="cheat-item"><h4>🔤 Acronyms</h4><p>Words from initial letters. <code>LOL</code> = Laughing Out Loud, <code>BTW</code> = By The Way, <code>ASAP</code> = As Soon As Possible, <code>CUL8R</code> = See You Later.</p></div>
+                <div class="cheat-item"><h4>📎 MIME</h4><p>Multipurpose Internet Mail Extension. Allows sending audio/video/images as attachments. Invented 1991 by Bell Communications.</p></div>
+                <div class="cheat-item"><h4>⚠️ 25MB Limit</h4><p>If attachments exceed 25MB, Gmail uploads them to Google Drive and shares the link instead.</p></div>
+            </div>
+        </section>
+
+        <!-- ===== ODD ONE OUT ===== -->
+        <section class="section" id="oddone">
+            <div class="card">
+                <h2 class="card-title">🔍 Odd One Out</h2>
+                <p style="margin-bottom:20px; color:#aaa;">Click the one that doesn't belong! 🎯</p>
+                <div class="progress-container"><div class="progress-bar"><div class="progress-fill" id="odd-progress" style="width:0%;"></div></div><p class="progress-text" id="odd-progress-text">0/6 Completed</p></div>
+
+                <div class="question-card" id="odd-1"><span class="question-number">O1</span><p class="question-text">Find the <strong>ODD ONE OUT</strong>:</p><div class="odd-options"><div class="odd-option" onclick="checkOdd(1,this,false)">Inbox</div><div class="odd-option" onclick="checkOdd(1,this,false)">Sent</div><div class="odd-option" onclick="checkOdd(1,this,true)">Compose</div><div class="odd-option" onclick="checkOdd(1,this,false)">Trash</div></div><div class="feedback" id="odd-fb-1"><div class="feedback-header"></div><p><strong>Compose</strong> is the odd one! Inbox, Sent, and Trash are <strong>email folders</strong>. Compose is a <strong>button/action</strong> to write a new email.</p></div></div>
+
+                <div class="question-card" id="odd-2"><span class="question-number">O2</span><p class="question-text">Find the <strong>ODD ONE OUT</strong>:</p><div class="odd-options"><div class="odd-option" onclick="checkOdd(2,this,false)">Gmail</div><div class="odd-option" onclick="checkOdd(2,this,false)">Yahoo</div><div class="odd-option" onclick="checkOdd(2,this,true)">Google Drive</div><div class="odd-option" onclick="checkOdd(2,this,false)">Outlook</div></div><div class="feedback" id="odd-fb-2"><div class="feedback-header"></div><p><strong>Google Drive</strong> is the odd one! Gmail, Yahoo, and Outlook are <strong>email service providers</strong>. Google Drive is a <strong>cloud storage</strong> service.</p></div></div>
+
+                <div class="question-card" id="odd-3"><span class="question-number">O3</span><p class="question-text">Find the <strong>ODD ONE OUT</strong>:</p><div class="odd-options"><div class="odd-option" onclick="checkOdd(3,this,false)">To</div><div class="odd-option" onclick="checkOdd(3,this,false)">Cc</div><div class="odd-option" onclick="checkOdd(3,this,false)">Bcc</div><div class="odd-option" onclick="checkOdd(3,this,true)">Spam</div></div><div class="feedback" id="odd-fb-3"><div class="feedback-header"></div><p><strong>Spam</strong> is the odd one! To, Cc, and Bcc are <strong>fields in the compose window</strong>. Spam is an <strong>email folder</strong> for junk mail.</p></div></div>
+
+                <div class="question-card" id="odd-4"><span class="question-number">O4</span><p class="question-text">Find the <strong>ODD ONE OUT</strong>:</p><div class="odd-options"><div class="odd-option" onclick="checkOdd(4,this,false)">LOL</div><div class="odd-option" onclick="checkOdd(4,this,false)">BTW</div><div class="odd-option" onclick="checkOdd(4,this,true)">:)</div><div class="odd-option" onclick="checkOdd(4,this,false)">ASAP</div></div><div class="feedback" id="odd-fb-4"><div class="feedback-header"></div><p><strong>:)</strong> is the odd one! LOL, BTW, and ASAP are <strong>acronyms</strong>. :) is an <strong>emoticon</strong>.</p></div></div>
+
+                <div class="question-card" id="odd-5"><span class="question-number">O5</span><p class="question-text">Find the <strong>ODD ONE OUT</strong>:</p><div class="odd-options"><div class="odd-option" onclick="checkOdd(5,this,false)">:D</div><div class="odd-option" onclick="checkOdd(5,this,false)">:(</div><div class="odd-option" onclick="checkOdd(5,this,false)">:@</div><div class="odd-option" onclick="checkOdd(5,this,true)">FAQ</div></div><div class="feedback" id="odd-fb-5"><div class="feedback-header"></div><p><strong>FAQ</strong> is the odd one! :D, :(, and :@ are <strong>emoticons</strong>. FAQ is an <strong>acronym</strong> for Frequently Asked Questions.</p></div></div>
+
+                <div class="question-card" id="odd-6"><span class="question-number">O6</span><p class="question-text">Find the <strong>ODD ONE OUT</strong>:</p><div class="odd-options"><div class="odd-option" onclick="checkOdd(6,this,false)">Username</div><div class="odd-option" onclick="checkOdd(6,this,false)">@ symbol</div><div class="odd-option" onclick="checkOdd(6,this,false)">Domain name</div><div class="odd-option" onclick="checkOdd(6,this,true)">Subject</div></div><div class="feedback" id="odd-fb-6"><div class="feedback-header"></div><p><strong>Subject</strong> is the odd one! Username, @ symbol, and Domain name are <strong>parts of an email address</strong>. Subject is a <strong>compose window field</strong>.</p></div></div>
+            </div>
+        </section>
+
+        <!-- ===== MCQ CHALLENGE ===== -->
+        <section class="section" id="mcq">
+            <div class="card">
+                <h2 class="card-title">🎮 MCQ Challenge</h2>
+                <p style="margin-bottom:20px; color:#aaa;">All textbook questions + bonus! 🏆</p>
+                <div class="progress-container"><div class="progress-bar"><div class="progress-fill" id="mcq-progress" style="width:0%;"></div></div><p class="progress-text" id="mcq-progress-text">0/10 Completed</p></div>
+
+                <div class="question-card" id="mcq-1"><span class="question-number">Q1</span><p class="question-text">An e-mail can be defined as the process of exchanging _______ electronically.</p><div class="options"><div class="option" onclick="checkMCQ(1,this,'A')"><span class="option-letter">A</span>Hardware</div><div class="option" onclick="checkMCQ(1,this,'B')"><span class="option-letter">B</span>Instructions</div><div class="option" onclick="checkMCQ(1,this,'C')"><span class="option-letter">C</span>Messages</div><div class="option" onclick="checkMCQ(1,this,'D')"><span class="option-letter">D</span>Information</div></div><div class="feedback" id="mcq-fb-1"><div class="feedback-header"></div><p>E-mail is the process of exchanging messages electronically through a communication network!</p></div></div>
+
+                <div class="question-card" id="mcq-2"><span class="question-number">Q2</span><p class="question-text">To send and receive an e-mail, the user must have an _______ account.</p><div class="options"><div class="option" onclick="checkMCQ(2,this,'A')"><span class="option-letter">A</span>E-mail</div><div class="option" onclick="checkMCQ(2,this,'B')"><span class="option-letter">B</span>Bank</div><div class="option" onclick="checkMCQ(2,this,'C')"><span class="option-letter">C</span>Facebook</div><div class="option" onclick="checkMCQ(2,this,'D')"><span class="option-letter">D</span>Skype</div></div><div class="feedback" id="mcq-fb-2"><div class="feedback-header"></div><p>You need an E-mail account with a service provider like Gmail or Yahoo to send and receive emails!</p></div></div>
+
+                <div class="question-card" id="mcq-3"><span class="question-number">Q3</span><p class="question-text">Junk e-mails are stored in the _______ folder.</p><div class="options"><div class="option" onclick="checkMCQ(3,this,'A')"><span class="option-letter">A</span>Trash</div><div class="option" onclick="checkMCQ(3,this,'B')"><span class="option-letter">B</span>Inbox</div><div class="option" onclick="checkMCQ(3,this,'C')"><span class="option-letter">C</span>Outbox</div><div class="option" onclick="checkMCQ(3,this,'D')"><span class="option-letter">D</span>Spam</div></div><div class="feedback" id="mcq-fb-3"><div class="feedback-header"></div><p>Junk (unwanted) emails are stored in the Spam folder to keep them out of your Inbox!</p></div></div>
+
+                <div class="question-card" id="mcq-4"><span class="question-number">Q4</span><p class="question-text">CUL8R is an acronym for _______.</p><div class="options"><div class="option" onclick="checkMCQ(4,this,'A')"><span class="option-letter">A</span>Circular</div><div class="option" onclick="checkMCQ(4,this,'B')"><span class="option-letter">B</span>See You Later</div><div class="option" onclick="checkMCQ(4,this,'C')"><span class="option-letter">C</span>See You Soon</div><div class="option" onclick="checkMCQ(4,this,'D')"><span class="option-letter">D</span>See You Right Away</div></div><div class="feedback" id="mcq-fb-4"><div class="feedback-header"></div><p>CUL8R = C-U-L8R = See You Later! (C=See, U=You, L8R=Later)</p></div></div>
+
+                <div class="question-card" id="mcq-5"><span class="question-number">Q5</span><p class="question-text">An email address has a username and _______.</p><div class="options"><div class="option" onclick="checkMCQ(5,this,'A')"><span class="option-letter">A</span>Company name</div><div class="option" onclick="checkMCQ(5,this,'B')"><span class="option-letter">B</span>Second name</div><div class="option" onclick="checkMCQ(5,this,'C')"><span class="option-letter">C</span>Domain name</div><div class="option" onclick="checkMCQ(5,this,'D')"><span class="option-letter">D</span>Password</div></div><div class="feedback" id="mcq-fb-5"><div class="feedback-header"></div><p>An email address has two parts: username + domain name, separated by the @ symbol!</p></div></div>
+
+                <div class="question-card" id="mcq-6"><span class="question-number">Q6</span><p class="question-text">_______ represent your facial expressions.</p><div class="options"><div class="option" onclick="checkMCQ(6,this,'A')"><span class="option-letter">A</span>Etiquettes</div><div class="option" onclick="checkMCQ(6,this,'B')"><span class="option-letter">B</span>Acronym</div><div class="option" onclick="checkMCQ(6,this,'C')"><span class="option-letter">C</span>Emoticons</div><div class="option" onclick="checkMCQ(6,this,'D')"><span class="option-letter">D</span>Netiquettes</div></div><div class="feedback" id="mcq-fb-6"><div class="feedback-header"></div><p>Emoticons (emotion + icon) represent facial expressions in digital communication!</p></div></div>
+
+                <div class="question-card" id="mcq-7"><span class="question-number">Q7 ⭐</span><p class="question-text">Bcc stands for:</p><div class="options"><div class="option" onclick="checkMCQ(7,this,'A')"><span class="option-letter">A</span>Basic Carbon Copy</div><div class="option" onclick="checkMCQ(7,this,'B')"><span class="option-letter">B</span>Blind Carbon Copy</div><div class="option" onclick="checkMCQ(7,this,'C')"><span class="option-letter">C</span>Blank Carbon Copy</div><div class="option" onclick="checkMCQ(7,this,'D')"><span class="option-letter">D</span>Bold Carbon Copy</div></div><div class="feedback" id="mcq-fb-7"><div class="feedback-header"></div><p>Bcc = Blind Carbon Copy. It sends a copy of the email secretly — other recipients can't see the Bcc addresses!</p></div></div>
+
+                <div class="question-card" id="mcq-8"><span class="question-number">Q8 ⭐</span><p class="question-text">Who introduced the @ symbol in email addresses?</p><div class="options"><div class="option" onclick="checkMCQ(8,this,'A')"><span class="option-letter">A</span>Scott Fahlman</div><div class="option" onclick="checkMCQ(8,this,'B')"><span class="option-letter">B</span>Ray Tomlinson</div><div class="option" onclick="checkMCQ(8,this,'C')"><span class="option-letter">C</span>Bill Gates</div><div class="option" onclick="checkMCQ(8,this,'D')"><span class="option-letter">D</span>Tim Berners-Lee</div></div><div class="feedback" id="mcq-fb-8"><div class="feedback-header"></div><p>Ray Tomlinson was the first person to send an email across a network and introduced the @ symbol!</p></div></div>
+
+                <div class="question-card" id="mcq-9"><span class="question-number">Q9 ⭐</span><p class="question-text">If email attachments exceed 25MB in Gmail, they are uploaded to:</p><div class="options"><div class="option" onclick="checkMCQ(9,this,'A')"><span class="option-letter">A</span>Dropbox</div><div class="option" onclick="checkMCQ(9,this,'B')"><span class="option-letter">B</span>OneDrive</div><div class="option" onclick="checkMCQ(9,this,'C')"><span class="option-letter">C</span>Google Drive</div><div class="option" onclick="checkMCQ(9,this,'D')"><span class="option-letter">D</span>Spam folder</div></div><div class="feedback" id="mcq-fb-9"><div class="feedback-header"></div><p>If attachments exceed 25MB, Gmail uploads them to Google Drive and shares the link with the recipient!</p></div></div>
+
+                <div class="question-card" id="mcq-10"><span class="question-number">Q10 ⭐</span><p class="question-text">ASAP stands for:</p><div class="options"><div class="option" onclick="checkMCQ(10,this,'A')"><span class="option-letter">A</span>Always Stay Alert Please</div><div class="option" onclick="checkMCQ(10,this,'B')"><span class="option-letter">B</span>As Soon As Possible</div><div class="option" onclick="checkMCQ(10,this,'C')"><span class="option-letter">C</span>Attach Special Application Protocol</div><div class="option" onclick="checkMCQ(10,this,'D')"><span class="option-letter">D</span>All Sent And Processed</div></div><div class="feedback" id="mcq-fb-10"><div class="feedback-header"></div><p>ASAP = As Soon As Possible. One of the most commonly used acronyms in everyday communication!</p></div></div>
+            </div>
+        </section>
+
+        <!-- ===== PRACTICE ARENA ===== -->
+        <section class="section" id="practice">
+            <div class="card">
+                <h2 class="card-title">✏️ Practice Arena</h2>
+                <p style="margin-bottom:25px; color:#aaa;">All textbook exercises with answers! 💪</p>
+
+                <h3 style="color: var(--mail-green); margin-bottom:20px;">✅ True or False (Textbook)</h3>
+                <div class="question-card" id="tf-1"><span class="question-number">T1</span><p class="question-text">Gmail does not allow you to send an e-mail.</p><div class="tf-options"><button class="tf-btn" onclick="checkTF(1,this,true)">✅ TRUE</button><button class="tf-btn" onclick="checkTF(1,this,false)">❌ FALSE</button></div><div class="feedback" id="tf-fb-1"><div class="feedback-header"></div><p>FALSE! Gmail absolutely allows you to send emails — it's one of the most popular email service providers!</p></div></div>
+                <div class="question-card" id="tf-2"><span class="question-number">T2</span><p class="question-text">ASAP stands for As Soon As Possible.</p><div class="tf-options"><button class="tf-btn" onclick="checkTF(2,this,true)">✅ TRUE</button><button class="tf-btn" onclick="checkTF(2,this,false)">❌ FALSE</button></div><div class="feedback" id="tf-fb-2"><div class="feedback-header"></div><p>TRUE! ASAP = As Soon As Possible.</p></div></div>
+                <div class="question-card" id="tf-3"><span class="question-number">T3</span><p class="question-text">The e-mail address is same for each e-mail user.</p><div class="tf-options"><button class="tf-btn" onclick="checkTF(3,this,true)">✅ TRUE</button><button class="tf-btn" onclick="checkTF(3,this,false)">❌ FALSE</button></div><div class="feedback" id="tf-fb-3"><div class="feedback-header"></div><p>FALSE! Each e-mail address is UNIQUE for each user. No two users can have the same email address.</p></div></div>
+                <div class="question-card" id="tf-4"><span class="question-number">T4</span><p class="question-text">CC stands for Copy Carbon.</p><div class="tf-options"><button class="tf-btn" onclick="checkTF(4,this,true)">✅ TRUE</button><button class="tf-btn" onclick="checkTF(4,this,false)">❌ FALSE</button></div><div class="feedback" id="tf-fb-4"><div class="feedback-header"></div><p>FALSE! Cc stands for Carbon Copy, not Copy Carbon. The order matters!</p></div></div>
+                <div class="question-card" id="tf-5"><span class="question-number">T5</span><p class="question-text">Attachment is used to send a file to the recipient with the e-mail.</p><div class="tf-options"><button class="tf-btn" onclick="checkTF(5,this,true)">✅ TRUE</button><button class="tf-btn" onclick="checkTF(5,this,false)">❌ FALSE</button></div><div class="feedback" id="tf-fb-5"><div class="feedback-header"></div><p>TRUE! You can attach files like documents, images, and videos using the Attach files button.</p></div></div>
+                <div class="question-card" id="tf-6"><span class="question-number">T6</span><p class="question-text">To read an e-mail, click on the Sign out button.</p><div class="tf-options"><button class="tf-btn" onclick="checkTF(6,this,true)">✅ TRUE</button><button class="tf-btn" onclick="checkTF(6,this,false)">❌ FALSE</button></div><div class="feedback" id="tf-fb-6"><div class="feedback-header"></div><p>FALSE! To read an email, click on the sender's name or the Subject. The Sign out button is for logging out!</p></div></div>
+
+                <h3 style="color: var(--mail-orange); margin: 30px 0 20px;">✍️ Fill in the Blanks (Textbook)</h3>
+                <div class="question-card"><span class="question-number">F1</span><p class="question-text">_______ is used to send a message to several addresses without showing everyone.</p><div class="inline-answer"><input type="text" class="inline-input" id="fib-1" placeholder="Type answer..."><button class="check-inline" onclick="checkFIB(1,'bcc')">Check</button><span class="inline-feedback" id="fib-fb-1"></span></div></div>
+                <div class="question-card"><span class="question-number">F2</span><p class="question-text">_______ denotes to whom the mail is to be sent.</p><div class="inline-answer"><input type="text" class="inline-input" id="fib-2" placeholder="Type answer..."><button class="check-inline" onclick="checkFIB(2,'to')">Check</button><span class="inline-feedback" id="fib-fb-2"></span></div></div>
+                <div class="question-card"><span class="question-number">F3</span><p class="question-text">_______ is used to specify the addresses of all recipients who will also receive copies of the same e-mail.</p><div class="inline-answer"><input type="text" class="inline-input" id="fib-3" placeholder="Type answer..."><button class="check-inline" onclick="checkFIB(3,'cc')">Check</button><span class="inline-feedback" id="fib-fb-3"></span></div></div>
+                <div class="question-card"><span class="question-number">F4</span><p class="question-text">In _______ field we have a one-line introduction where the purpose of the e-mail is mentioned.</p><div class="inline-answer"><input type="text" class="inline-input" id="fib-4" placeholder="Type answer..."><button class="check-inline" onclick="checkFIB(4,'subject')">Check</button><span class="inline-feedback" id="fib-fb-4"></span></div></div>
+                <div class="question-card"><span class="question-number">F5</span><p class="question-text">The e-mails that you send to others are stored in the _______ folder.</p><div class="inline-answer"><input type="text" class="inline-input" id="fib-5" placeholder="Type answer..."><button class="check-inline" onclick="checkFIB(5,'sent')">Check</button><span class="inline-feedback" id="fib-fb-5"></span></div></div>
+
+                <h3 style="color: var(--mail-purple); margin: 30px 0 20px;">📝 Short & Long Answer Questions (Textbook)</h3>
+                <div class="concept-box"><h3>1. What is the Internet?</h3><p><strong>Ans:</strong> The Internet is a global computer network that connects hosts and end systems around the world. It provides various services like email, video conferencing, chatting, social networking, and more.</p></div>
+                <div class="concept-box"><h3>2. Why do we use Emoticons?</h3><p><strong>Ans:</strong> We use emoticons because during email communication, people may not be face-to-face, so facial expressions cannot be conveyed. Emoticons represent facial expressions using keyboard symbols, help convey the sender's mood, and save typing time.</p></div>
+                <div class="concept-box"><h3>3. Can we send a video file as an attachment in an e-mail?</h3><p><strong>Ans:</strong> Yes, we can send a video file as an attachment in an email by clicking on the Attach files button in the compose window. However, if the attachment exceeds 25MB in Gmail, it will be uploaded to Google Drive and the link will be shared with the recipient.</p></div>
+                <div class="concept-box"><h3>4. What is an E-mail?</h3><p><strong>Ans:</strong> An electronic mail or e-mail is the process of exchanging messages electronically through a communication network by using the computer. Apart from text messages, we can share documents, images, audio, video, and program files using e-mail.</p></div>
+                <div class="concept-box"><h3>5. What do you mean by Signing in?</h3><p><strong>Ans:</strong> Signing in (or logging in) is the process of accessing your email account by providing the username and password. You open the browser, type the email service URL (e.g., www.gmail.com), enter your username, click Next, enter your password, and click Next to access your account.</p></div>
+                <div class="concept-box"><h3>6. What are the advantages of an e-mail?</h3><p><strong>Ans:</strong> The advantages of email are: (1) Can be sent anytime and from anywhere, (2) Can be sent to many people at the same time, (3) Can be easily forwarded without retyping, (4) Much faster than traditional postal mail, (5) If it doesn't reach its destination, the server automatically retries, (6) If delivery fails, sender receives a message explaining why.</p></div>
+                <div class="concept-box"><h3>7. What are the features of e-mail?</h3><p><strong>Ans:</strong> Features of e-mail include: (1) Send and receive messages quickly to anyone around the world, (2) Attach files like documents, pictures, and videos (MIME type), (3) Store and organise email addresses of contacts, (4) Organise emails into different categories or topics.</p></div>
+
+                <h3 style="color: var(--mail-red); margin: 30px 0 20px;">🧩 Application-Based & HOTS (Textbook)</h3>
+                <div class="example-box" style="border-color:rgba(234,67,53,0.4);"><div class="example-title" style="color:var(--mail-red);">1. Sumit wants to send a music file via e-mail. How?</div><p><strong>Ans:</strong> Sumit can compose a new email, type the recipient's address in the To field, write a subject and message, then click the <strong>Attach files</strong> button (📎) at the bottom of the compose window. He can select the music file from his computer. If the file is larger than 25MB, Gmail will upload it to Google Drive automatically.</p></div>
+                <div class="example-box" style="border-color:rgba(234,67,53,0.4);"><div class="example-title" style="color:var(--mail-red);">2. Sushant wants to keep recipients' identities confidential. How?</div><p><strong>Ans:</strong> Sushant should use the <strong>Bcc (Blind Carbon Copy)</strong> field instead of To or Cc. When email addresses are placed in the Bcc field, each recipient can only see their own email address and cannot see the other recipients. This keeps everyone's identity confidential from each other.</p></div>
+                <div class="example-box" style="border-color:rgba(234,67,53,0.4);"><div class="example-title" style="color:var(--mail-red);">3. HOTS: Armeet's username is "armeet" on gmail.com. What do you write in "To"?</div><p><strong>Ans:</strong> In the "To" field, I would write: <strong>armeet@gmail.com</strong>. The email address is formed by combining the username (armeet) + @ symbol + domain name (gmail.com).</p></div>
+                <div class="example-box" style="border-color:rgba(234,67,53,0.4);"><div class="example-title" style="color:var(--mail-red);">4. HOTS: What to write in Subject field for congratulating your uncle?</div><p><strong>Ans:</strong> In the Subject field, I would write something like: <strong>"Congratulations on Your New House!"</strong>. It is necessary to fill this field because the Subject gives a brief idea about the purpose of the email, helping the recipient understand what the email is about before opening it.</p></div>
+                <div class="example-box" style="border-color:rgba(234,67,53,0.4);"><div class="example-title" style="color:var(--mail-red);">5. HOTS: Raman sent email to boss. What should he do so others can't misuse his account?</div><p><strong>Ans:</strong> After sending the email, Raman should <strong>sign out (log out)</strong> from his email account. This is very important so that no one else using the same computer can read his emails or send unwanted emails from his account. He should click on his account icon and select "Sign out".</p></div>
+            </div>
+        </section>
+
+        <!-- ===== INBOX QUEST BOARD GAME ===== -->
+        <section class="section" id="adventure">
+            <style>
+                .board-container { position: relative; background: linear-gradient(135deg, #0d1a2e, #162340, #0d1a2e); border-radius: 25px; padding: 30px 20px; border: 3px solid rgba(66,133,244,0.4); overflow: hidden; }
+                .board-container::before { content:''; position:absolute; top:0;left:0;right:0;bottom:0; background: radial-gradient(circle at 20% 30%, rgba(66,133,244,0.08) 0%, transparent 50%), radial-gradient(circle at 80% 70%, rgba(234,67,53,0.06) 0%, transparent 50%), radial-gradient(circle at 50% 50%, rgba(251,188,5,0.04) 0%, transparent 60%); pointer-events:none; }
+                .board-title { font-family:'Fredoka One',cursive; font-size:1.8rem; text-align:center; margin-bottom:8px; background:linear-gradient(135deg,var(--mail-yellow),var(--mail-orange),var(--mail-red)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; animation:boardGlow 3s ease-in-out infinite alternate; }
+                @keyframes boardGlow { from{filter:drop-shadow(0 0 10px rgba(251,188,5,0.5));} to{filter:drop-shadow(0 0 25px rgba(255,112,67,0.6));} }
+                .board-subtitle { text-align:center; color:#8899bb; margin-bottom:25px; font-weight:600; }
+                /* Winding Board Path */
+                .board-grid { position:relative; width:100%; max-width:580px; margin:0 auto; }
+                .board-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; }
+                .board-row.reverse { flex-direction:row-reverse; }
+                .board-tile { width:56px; height:56px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1rem; position:relative; transition: all 0.5s cubic-bezier(0.34,1.56,0.64,1); cursor:default; flex-shrink:0; border:3px solid rgba(255,255,255,0.1); }
+                .board-tile .tile-num { position:relative; z-index:2; }
+                .board-tile .tile-icon { position:absolute; top:-8px; right:-5px; font-size:0.85rem; z-index:3; animation:iconBob 2s ease-in-out infinite; }
+                @keyframes iconBob { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-4px);} }
+                .tile-locked { background:rgba(255,255,255,0.04); color:#334; border-color:rgba(255,255,255,0.06); }
+                .tile-current { background:linear-gradient(135deg,var(--mail-blue),var(--mail-purple)); color:white; border-color:var(--mail-blue); box-shadow:0 0 30px rgba(66,133,244,0.5), 0 0 60px rgba(162,89,255,0.2); animation:tileGlow 1.5s ease-in-out infinite; transform:scale(1.12); }
+                @keyframes tileGlow { 0%,100%{box-shadow:0 0 30px rgba(66,133,244,0.5),0 0 60px rgba(162,89,255,0.2);} 50%{box-shadow:0 0 45px rgba(66,133,244,0.7),0 0 80px rgba(162,89,255,0.35);} }
+                .tile-done { background:linear-gradient(135deg,var(--mail-green),#2ecc71); color:white; border-color:var(--mail-green); box-shadow:0 4px 15px rgba(52,168,83,0.3); }
+                .tile-boss { background:linear-gradient(135deg,var(--mail-yellow),var(--mail-orange)); color:#1a1a2e; border-color:var(--mail-yellow); }
+                .tile-boss.tile-current { animation:bossGlow 1s ease-in-out infinite; }
+                @keyframes bossGlow { 0%,100%{box-shadow:0 0 30px rgba(251,188,5,0.6);transform:scale(1.12);} 50%{box-shadow:0 0 50px rgba(255,112,67,0.8);transform:scale(1.18);} }
+                .tile-start { background:linear-gradient(135deg,#1a3a5c,#224488); color:var(--mail-teal); border-color:var(--mail-teal); }
+                /* Connecting path segments */
+                .board-connector { flex:1; height:4px; background:rgba(255,255,255,0.06); margin:0 2px; border-radius:2px; transition:background 0.5s; }
+                .board-connector.done { background:linear-gradient(90deg,var(--mail-green),#2ecc71); box-shadow:0 0 8px rgba(52,168,83,0.4); }
+                .board-turn { height:30px; display:flex; align-items:center; margin-bottom:4px; }
+                .board-turn-line { width:4px; height:100%; border-radius:2px; background:rgba(255,255,255,0.06); transition:background 0.5s; }
+                .board-turn-line.done { background:var(--mail-green); }
+                .board-turn.left { justify-content:flex-start; padding-left:24px; }
+                .board-turn.right { justify-content:flex-end; padding-right:24px; }
+                /* Player Token */
+                .player-token { position:absolute; width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#ff6b9d,#c44dff); border:3px solid white; box-shadow:0 0 20px rgba(255,107,157,0.6), 0 4px 12px rgba(0,0,0,0.4); z-index:10; transition: all 0.8s cubic-bezier(0.34,1.56,0.64,1); display:flex; align-items:center; justify-content:center; font-size:1.1rem; }
+                .player-token::after { content:''; position:absolute; width:100%; height:100%; border-radius:50%; background:inherit; animation:tokenPulse 2s ease-in-out infinite; opacity:0.4; z-index:-1; }
+                @keyframes tokenPulse { 0%,100%{transform:scale(1);opacity:0.4;} 50%{transform:scale(1.6);opacity:0;} }
+                /* Level Info Bar */
+                .level-bar { display:flex; align-items:center; gap:15px; margin:25px 0 20px; padding:15px 20px; background:rgba(0,0,0,0.3); border-radius:15px; border:1px solid rgba(255,255,255,0.1); }
+                .level-badge { width:50px; height:50px; border-radius:50%; background:linear-gradient(135deg,var(--mail-blue),var(--mail-purple)); display:flex; align-items:center; justify-content:center; font-size:1.5rem; font-weight:800; color:white; flex-shrink:0; animation:badgeBounce 2s ease-in-out infinite; }
+                @keyframes badgeBounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-5px);} }
+                .level-info { flex:1; }
+                .level-name { font-family:'Fredoka One',cursive; font-size:1.2rem; color:var(--mail-yellow); }
+                .level-desc { font-size:0.9rem; color:#8899bb; margin-top:3px; }
+                .level-hearts { display:flex; gap:5px; flex-shrink:0; }
+                .heart { font-size:1.4rem; transition:all 0.3s; }
+                .heart.lost { filter:grayscale(1); opacity:0.3; transform:scale(0.8); }
+                /* XP Display in game bar */
+                .xp-display { display:flex; align-items:center; gap:8px; background:linear-gradient(135deg,rgba(251,188,5,0.15),rgba(255,112,67,0.1)); padding:10px 18px; border-radius:30px; border:2px solid var(--mail-yellow); flex-shrink:0; }
+                .xp-icon { font-size:1.3rem; }
+                .xp-val { font-family:'Fira Code',monospace; font-size:1.4rem; font-weight:800; color:var(--mail-yellow); min-width:35px; text-align:center; transition:all 0.3s; }
+                .xp-val.xp-up { animation:xpBounceUp 0.5s ease; color:var(--mail-green); }
+                .xp-val.xp-down { animation:xpBounceDown 0.5s ease; color:var(--mail-red); }
+                @keyframes xpBounceUp { 0%{transform:scale(1);} 40%{transform:scale(1.5);} 100%{transform:scale(1);} }
+                @keyframes xpBounceDown { 0%{transform:scale(1);} 30%{transform:scale(1.4);} 50%{transform:scale(0.8);} 100%{transform:scale(1);} }
+                .xp-label { font-weight:700; color:var(--mail-yellow); font-size:0.9rem; }
+                .xp-display.danger { border-color:var(--mail-red); background:linear-gradient(135deg,rgba(234,67,53,0.2),rgba(255,68,68,0.1)); animation:dangerPulse 0.8s ease-in-out infinite; }
+                @keyframes dangerPulse { 0%,100%{box-shadow:0 0 10px rgba(234,67,53,0.3);} 50%{box-shadow:0 0 25px rgba(234,67,53,0.6);} }
+                /* XP floating text */
+                .xp-float { position:fixed; pointer-events:none; z-index:9999; font-family:'Fredoka One',cursive; font-size:1.5rem; animation:xpFloatUp 1.2s ease-out forwards; }
+                @keyframes xpFloatUp { 0%{transform:translateY(0) scale(0.5);opacity:1;} 100%{transform:translateY(-80px) scale(1.2);opacity:0;} }
+                /* Game Over Screen */
+                .gameover-screen { text-align:center; padding:40px 20px; display:none; animation:gameoverAppear 0.8s cubic-bezier(0.34,1.56,0.64,1); }
+                .gameover-screen.show { display:block; }
+                .gameover-skull { font-size:5rem; animation:skullShake 1s ease-in-out infinite; }
+                @keyframes skullShake { 0%,100%{transform:rotate(0);} 25%{transform:rotate(-10deg);} 75%{transform:rotate(10deg);} }
+                @keyframes gameoverAppear { from{transform:scale(0) rotate(180deg);opacity:0;} to{transform:scale(1) rotate(0);opacity:1;} }
+                .gameover-title { font-family:'Fredoka One',cursive; font-size:2.2rem; color:var(--mail-red); margin:15px 0; text-shadow:0 0 30px rgba(234,67,53,0.5); }
+                /* Dice */
+                .dice-overlay { position:fixed; top:0;left:0;right:0;bottom:0; background:rgba(0,0,0,0.7); z-index:1000; display:none; align-items:center; justify-content:center; backdrop-filter:blur(5px); }
+                .dice-overlay.show { display:flex; }
+                .dice-box { text-align:center; animation:diceAppear 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+                @keyframes diceAppear { from{transform:scale(0) rotate(-180deg);opacity:0;} to{transform:scale(1) rotate(0);opacity:1;} }
+                .dice { width:100px; height:100px; background:white; border-radius:18px; display:flex; align-items:center; justify-content:center; font-size:3rem; margin:0 auto 20px; box-shadow:0 10px 40px rgba(0,0,0,0.4); animation:diceRoll 0.6s ease-out; }
+                @keyframes diceRoll { 0%{transform:rotate(0deg) scale(0.5);} 25%{transform:rotate(90deg) scale(1.2);} 50%{transform:rotate(180deg) scale(0.9);} 75%{transform:rotate(270deg) scale(1.1);} 100%{transform:rotate(360deg) scale(1);} }
+                .dice-msg { font-family:'Fredoka One',cursive; font-size:1.3rem; color:var(--mail-yellow); }
+                /* Question Popup */
+                .q-popup { background:linear-gradient(145deg,#111d33,#1a2d48); border-radius:25px; padding:30px; border:2px solid rgba(66,133,244,0.35); box-shadow:0 20px 60px rgba(0,0,0,0.5); max-width:650px; margin:0 auto; animation:popIn 0.5s cubic-bezier(0.34,1.56,0.64,1); position:relative; overflow:hidden; }
+                .q-popup::before { content:''; position:absolute; top:0;left:0;right:0; height:5px; background:linear-gradient(90deg,var(--mail-blue),var(--mail-red),var(--mail-yellow),var(--mail-green)); }
+                @keyframes popIn { from{transform:scale(0.8) translateY(30px);opacity:0;} to{transform:scale(1) translateY(0);opacity:1;} }
+                .q-popup .options .option { background:rgba(255,255,255,0.06); }
+                /* Correct/Wrong animations */
+                .correct-flash { animation:correctFlash 0.6s ease; }
+                @keyframes correctFlash { 0%{background:rgba(0,200,81,0);} 30%{background:rgba(0,200,81,0.2);} 100%{background:rgba(0,200,81,0);} }
+                .wrong-shake { animation:wrongShake 0.5s ease; }
+                @keyframes wrongShake { 0%,100%{transform:translateX(0);} 20%{transform:translateX(-12px);} 40%{transform:translateX(12px);} 60%{transform:translateX(-8px);} 80%{transform:translateX(8px);} }
+                .star-burst { position:absolute; pointer-events:none; z-index:20; }
+                .star-particle { position:absolute; font-size:1.2rem; animation:starFly 1s ease-out forwards; }
+                @keyframes starFly { 0%{transform:translate(0,0) scale(1); opacity:1;} 100%{transform:translate(var(--tx),var(--ty)) scale(0); opacity:0;} }
+                /* Victory */
+                .victory-screen { text-align:center; padding:40px 20px; display:none; animation:victoryPop 0.8s cubic-bezier(0.34,1.56,0.64,1); }
+                @keyframes victoryPop { from{transform:scale(0);opacity:0;} to{transform:scale(1);opacity:1;} }
+                .victory-screen.show { display:block; }
+                .victory-crown { font-size:5rem; animation:crownBounce 1s ease-in-out infinite; }
+                @keyframes crownBounce { 0%,100%{transform:translateY(0) rotate(-5deg);} 50%{transform:translateY(-20px) rotate(5deg);} }
+                .victory-title { font-family:'Fredoka One',cursive; font-size:2.2rem; background:linear-gradient(135deg,var(--mail-yellow),var(--mail-orange),var(--mail-red)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin:15px 0; }
+                .victory-xp { font-size:1.5rem; color:var(--mail-green); font-weight:700; animation:xpPulse 1.5s ease-in-out infinite; }
+                @keyframes xpPulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.1);} }
+                .game-question { display:none; }
+                .game-question.active { display:block; }
+            </style>
+
+            <div class="board-container">
+                <h2 class="board-title">🏰 Inbox Quest — Board Game!</h2>
+                <p class="board-subtitle">🎲 Answer correctly to advance (+12 XP)! Wrong answer = −10 XP. Hit 0 XP and it's GAME OVER! 💀</p>
+
+                <!-- BOARD GRID -->
+                <div class="board-grid" id="board-grid">
+                    <!-- Row 1: tiles 1-5 left to right -->
+                    <div class="board-row" id="brow-1"></div>
+                    <div class="board-turn right"><div class="board-turn-line" id="bturn-1"></div></div>
+                    <!-- Row 2: tiles 6-10 right to left -->
+                    <div class="board-row reverse" id="brow-2"></div>
+                </div>
+
+                <!-- Level Info -->
+                <div class="level-bar" id="level-bar">
+                    <div class="level-badge" id="level-badge">1</div>
+                    <div class="level-info">
+                        <div class="level-name" id="level-name">⚔️ Level 1</div>
+                        <div class="level-desc" id="level-desc">Answer correctly to advance!</div>
+                    </div>
+                    <div class="xp-display" id="xp-display">
+                        <span class="xp-icon">⭐</span>
+                        <span class="xp-val" id="game-xp-val">0</span>
+                        <span class="xp-label">XP</span>
+                    </div>
+                </div>
+
+                <!-- Questions -->
+                <div id="game-area">
+                    <div class="game-question active" id="gq-1"><div class="q-popup" id="gqc-1"><span class="question-number">⚔️ Level 1</span><p class="question-text">E-mail stands for <strong>_______</strong> Mail.</p><div class="options"><div class="option" onclick="gameAnswer(1,this,'A')"><span class="option-letter">A</span>Electrical</div><div class="option" onclick="gameAnswer(1,this,'B')"><span class="option-letter">B</span>Electronic</div><div class="option" onclick="gameAnswer(1,this,'C')"><span class="option-letter">C</span>Express</div><div class="option" onclick="gameAnswer(1,this,'D')"><span class="option-letter">D</span>External</div></div><div class="feedback" id="gq-fb-1"><div class="feedback-header"></div><p>E-mail = Electronic Mail!</p></div></div></div>
+
+                    <div class="game-question" id="gq-2"><div class="q-popup" id="gqc-2"><span class="question-number">🛡️ Level 2</span><p class="question-text">The <strong>@</strong> symbol in an email separates the _______ and the _______.</p><div class="options"><div class="option" onclick="gameAnswer(2,this,'A')"><span class="option-letter">A</span>Password and Username</div><div class="option" onclick="gameAnswer(2,this,'B')"><span class="option-letter">B</span>Username and Domain Name</div><div class="option" onclick="gameAnswer(2,this,'C')"><span class="option-letter">C</span>Subject and Body</div><div class="option" onclick="gameAnswer(2,this,'D')"><span class="option-letter">D</span>To and Cc</div></div><div class="feedback" id="gq-fb-2"><div class="feedback-header"></div><p>@ separates the username and the domain name!</p></div></div></div>
+
+                    <div class="game-question" id="gq-3"><div class="q-popup" id="gqc-3"><span class="question-number">🗡️ Level 3</span><p class="question-text">Unwanted emails are also known as:</p><div class="options"><div class="option" onclick="gameAnswer(3,this,'A')"><span class="option-letter">A</span>Trash Mail</div><div class="option" onclick="gameAnswer(3,this,'B')"><span class="option-letter">B</span>Junk Mail</div><div class="option" onclick="gameAnswer(3,this,'C')"><span class="option-letter">C</span>Draft Mail</div><div class="option" onclick="gameAnswer(3,this,'D')"><span class="option-letter">D</span>Sent Mail</div></div><div class="feedback" id="gq-fb-3"><div class="feedback-header"></div><p>Unwanted emails = Junk Mail, stored in the Spam folder!</p></div></div></div>
+
+                    <div class="game-question" id="gq-4"><div class="q-popup" id="gqc-4"><span class="question-number">🔮 Level 4</span><p class="question-text">Bcc stands for:</p><div class="options"><div class="option" onclick="gameAnswer(4,this,'A')"><span class="option-letter">A</span>Blind Carbon Copy</div><div class="option" onclick="gameAnswer(4,this,'B')"><span class="option-letter">B</span>Basic Carbon Copy</div><div class="option" onclick="gameAnswer(4,this,'C')"><span class="option-letter">C</span>Blank Carbon Copy</div><div class="option" onclick="gameAnswer(4,this,'D')"><span class="option-letter">D</span>Better Carbon Copy</div></div><div class="feedback" id="gq-fb-4"><div class="feedback-header"></div><p>Bcc = Blind Carbon Copy — the secret copy!</p></div></div></div>
+
+                    <div class="game-question" id="gq-5"><div class="q-popup" id="gqc-5"><span class="question-number">🏹 Level 5</span><p class="question-text">Who was the first to use the @ symbol in emails?</p><div class="options"><div class="option" onclick="gameAnswer(5,this,'A')"><span class="option-letter">A</span>Bill Gates</div><div class="option" onclick="gameAnswer(5,this,'B')"><span class="option-letter">B</span>Steve Jobs</div><div class="option" onclick="gameAnswer(5,this,'C')"><span class="option-letter">C</span>Ray Tomlinson</div><div class="option" onclick="gameAnswer(5,this,'D')"><span class="option-letter">D</span>Scott Fahlman</div></div><div class="feedback" id="gq-fb-5"><div class="feedback-header"></div><p>Ray Tomlinson introduced @ in emails!</p></div></div></div>
+
+                    <div class="game-question" id="gq-6"><div class="q-popup" id="gqc-6"><span class="question-number">⚡ Level 6</span><p class="question-text">The emoticon <strong>:D</strong> represents:</p><div class="options"><div class="option" onclick="gameAnswer(6,this,'A')"><span class="option-letter">A</span>Sad</div><div class="option" onclick="gameAnswer(6,this,'B')"><span class="option-letter">B</span>Angry</div><div class="option" onclick="gameAnswer(6,this,'C')"><span class="option-letter">C</span>Laughing</div><div class="option" onclick="gameAnswer(6,this,'D')"><span class="option-letter">D</span>Sleeping</div></div><div class="feedback" id="gq-fb-6"><div class="feedback-header"></div><p>:D = Laughing! The D looks like a big open mouth 😄</p></div></div></div>
+
+                    <div class="game-question" id="gq-7"><div class="q-popup" id="gqc-7"><span class="question-number">🔥 Level 7</span><p class="question-text">Outgoing emails are <strong>temporarily stored</strong> in:</p><div class="options"><div class="option" onclick="gameAnswer(7,this,'A')"><span class="option-letter">A</span>Inbox</div><div class="option" onclick="gameAnswer(7,this,'B')"><span class="option-letter">B</span>Outbox</div><div class="option" onclick="gameAnswer(7,this,'C')"><span class="option-letter">C</span>Sent</div><div class="option" onclick="gameAnswer(7,this,'D')"><span class="option-letter">D</span>Drafts</div></div><div class="feedback" id="gq-fb-7"><div class="feedback-header"></div><p>Outbox temporarily stores outgoing emails!</p></div></div></div>
+
+                    <div class="game-question" id="gq-8"><div class="q-popup" id="gqc-8"><span class="question-number">💎 Level 8</span><p class="question-text">MIME was invented by which company in 1991?</p><div class="options"><div class="option" onclick="gameAnswer(8,this,'A')"><span class="option-letter">A</span>Microsoft</div><div class="option" onclick="gameAnswer(8,this,'B')"><span class="option-letter">B</span>Bell Communications</div><div class="option" onclick="gameAnswer(8,this,'C')"><span class="option-letter">C</span>Google</div><div class="option" onclick="gameAnswer(8,this,'D')"><span class="option-letter">D</span>Apple</div></div><div class="feedback" id="gq-fb-8"><div class="feedback-header"></div><p>Bell Communications invented MIME in 1991!</p></div></div></div>
+
+                    <div class="game-question" id="gq-9"><div class="q-popup" id="gqc-9"><span class="question-number">👑 Level 9</span><p class="question-text">After using email on a shared computer, you should:</p><div class="options"><div class="option" onclick="gameAnswer(9,this,'A')"><span class="option-letter">A</span>Delete all emails</div><div class="option" onclick="gameAnswer(9,this,'B')"><span class="option-letter">B</span>Sign out</div><div class="option" onclick="gameAnswer(9,this,'C')"><span class="option-letter">C</span>Change password</div><div class="option" onclick="gameAnswer(9,this,'D')"><span class="option-letter">D</span>Turn off computer</div></div><div class="feedback" id="gq-fb-9"><div class="feedback-header"></div><p>Always sign out to protect your account!</p></div></div></div>
+
+                    <div class="game-question" id="gq-10"><div class="q-popup" id="gqc-10"><span class="question-number">🐉 FINAL BOSS</span><p class="question-text">LOL stands for:</p><div class="options"><div class="option" onclick="gameAnswer(10,this,'A')"><span class="option-letter">A</span>Lots of Love</div><div class="option" onclick="gameAnswer(10,this,'B')"><span class="option-letter">B</span>Laughing Out Loud</div><div class="option" onclick="gameAnswer(10,this,'C')"><span class="option-letter">C</span>Lots of Luck</div><div class="option" onclick="gameAnswer(10,this,'D')"><span class="option-letter">D</span>Log Out Later</div></div><div class="feedback" id="gq-fb-10"><div class="feedback-header"></div><p>LOL = Laughing Out Loud! FINAL BOSS DEFEATED! 🏆</p></div></div></div>
+                </div>
+
+                <!-- Game Over -->
+                <div class="gameover-screen" id="gameover-screen">
+                    <div class="gameover-skull">💀</div>
+                    <div class="gameover-title">GAME OVER!</div>
+                    <p style="font-size:1.1rem; color:#aaa; margin-bottom:15px;">Your XP hit 0! The quest ends here...</p>
+                    <p style="color:var(--mail-teal); margin-bottom:20px;">You reached <strong id="gameover-level">Level 1</strong> out of 10</p>
+                    <button class="btn btn-primary" onclick="restartGame()">🔄 Try Again</button>
+                </div>
+
+                <!-- Victory -->
+                <div class="victory-screen" id="victory-screen">
+                    <div class="victory-crown">👑</div>
+                    <div class="victory-title">INBOX QUEST COMPLETE!</div>
+                    <p style="font-size:1.15rem; color:#aaa; margin-bottom:12px;">You conquered all 10 levels of the E-mail Board Game!</p>
+                    <div class="victory-xp">🌟 +100 Bonus XP Earned! 🌟</div>
+                    <p style="margin-top:15px; color:var(--mail-teal);">You are now an E-mail Grand Master! 🎓</p>
+                </div>
+
+                <!-- Dice Overlay -->
+                <div class="dice-overlay" id="dice-overlay">
+                    <div class="dice-box">
+                        <div class="dice" id="dice-face">🎲</div>
+                        <div class="dice-msg" id="dice-msg">Rolling...</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Particles
+        const symbols = ['📧','📬','📨','📮','💌','✉️','📎','@','📤','📥','💻','🔑','📋','😊','🔤','📝'];
+        const pC = document.getElementById('particles');
+        for (let i = 0; i < 22; i++) {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            p.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+            p.style.left = Math.random()*100+'%';
+            p.style.animationDelay = Math.random()*18+'s';
+            p.style.animationDuration = (12+Math.random()*10)+'s';
+            p.style.fontSize = (0.8+Math.random()*0.8)+'rem';
+            pC.appendChild(p);
+        }
+
+        // Game State
+        const gs = { xp:0, correct:0, total:0, streak:0 };
+        let mcqDone=0, oddDone=0;
+        function updateStats() {
+            document.getElementById('xp-points').textContent = gs.xp;
+            document.getElementById('accuracy').textContent = gs.total>0 ? Math.round((gs.correct/gs.total)*100)+'%' : '0%';
+            document.getElementById('streak').textContent = gs.streak;
+        }
+
+        // Tabs
+        document.querySelectorAll('.nav-tab').forEach(t => {
+            t.addEventListener('click', () => {
+                document.querySelectorAll('.nav-tab').forEach(x => x.classList.remove('active'));
+                document.querySelectorAll('.section').forEach(x => x.classList.remove('active'));
+                t.classList.add('active');
+                document.getElementById(t.dataset.section).classList.add('active');
+            });
+        });
+        document.querySelectorAll('.sub-nav-btn').forEach(b => {
+            b.addEventListener('click', () => {
+                if (b.dataset.learn) {
+                    document.querySelectorAll('.sub-nav-btn[data-learn]').forEach(x => x.classList.remove('active'));
+                    document.querySelectorAll('.learn-section').forEach(x => x.classList.remove('active'));
+                    b.classList.add('active');
+                    document.getElementById('learn-'+b.dataset.learn).classList.add('active');
+                }
+            });
+        });
+
+        // MCQ
+        const mcqA = {1:'C',2:'A',3:'D',4:'B',5:'C',6:'C',7:'B',8:'B',9:'C',10:'B'};
+        function checkMCQ(n,el,s) {
+            const c=document.getElementById('mcq-'+n), fb=document.getElementById('mcq-fb-'+n), opts=c.querySelectorAll('.option');
+            if(c.classList.contains('answered'))return; c.classList.add('answered'); mcqDone++; gs.total++;
+            opts.forEach(o=>{o.classList.add('disabled'); if(o.querySelector('.option-letter').textContent===mcqA[n])o.classList.add('correct-answer');});
+            if(s===mcqA[n]){gs.correct++;gs.streak++;gs.xp+=10;c.classList.add('correct');fb.classList.add('correct','show');fb.querySelector('.feedback-header').innerHTML='✅ Correct! +10 XP';}
+            else{gs.streak=0;el.classList.add('wrong-answer');c.classList.add('incorrect');fb.classList.add('incorrect','show');fb.querySelector('.feedback-header').innerHTML='❌ Incorrect!';}
+            updateStats();
+            document.getElementById('mcq-progress').style.width=(mcqDone/10)*100+'%';
+            document.getElementById('mcq-progress-text').textContent=mcqDone+'/10 Completed';
+        }
+
+        // Odd One Out
+        function checkOdd(n,el,ok) {
+            const c=document.getElementById('odd-'+n), fb=document.getElementById('odd-fb-'+n), opts=c.querySelectorAll('.odd-option');
+            if(c.classList.contains('answered'))return; c.classList.add('answered'); oddDone++; gs.total++;
+            opts.forEach(o=>o.classList.add('disabled'));
+            if(ok){gs.correct++;gs.streak++;gs.xp+=8;el.classList.add('correct-odd');c.classList.add('correct');fb.classList.add('correct','show');fb.querySelector('.feedback-header').innerHTML='✅ Correct! +8 XP';}
+            else{gs.streak=0;el.classList.add('wrong-odd');opts.forEach(o=>{if(o.onclick.toString().includes('true'))o.classList.add('correct-odd');});c.classList.add('incorrect');fb.classList.add('incorrect','show');fb.querySelector('.feedback-header').innerHTML='❌ Incorrect!';}
+            updateStats();
+            document.getElementById('odd-progress').style.width=(oddDone/6)*100+'%';
+            document.getElementById('odd-progress-text').textContent=oddDone+'/6 Completed';
+        }
+
+        // True/False
+        const tfA = {1:false,2:true,3:false,4:false,5:true,6:false};
+        function checkTF(n,el,s) {
+            const c=document.getElementById('tf-'+n), fb=document.getElementById('tf-fb-'+n), btns=c.querySelectorAll('.tf-btn');
+            if(c.classList.contains('answered'))return; c.classList.add('answered'); gs.total++;
+            btns.forEach(b=>b.classList.add('disabled'));
+            if(s===tfA[n]){gs.correct++;gs.streak++;gs.xp+=8;el.classList.add('correct-tf');c.classList.add('correct');fb.classList.add('correct','show');fb.querySelector('.feedback-header').innerHTML='✅ Correct! +8 XP';}
+            else{gs.streak=0;el.classList.add('wrong-tf');btns.forEach(b=>{if((b.textContent.includes('TRUE')&&tfA[n])||(b.textContent.includes('FALSE')&&!tfA[n]))b.classList.add('correct-tf');});c.classList.add('incorrect');fb.classList.add('incorrect','show');fb.querySelector('.feedback-header').innerHTML='❌ Incorrect!';}
+            updateStats();
+        }
+
+        // Fill in Blanks
+        function checkFIB(n,ans) {
+            const inp=document.getElementById('fib-'+n), fb=document.getElementById('fib-fb-'+n);
+            const u=inp.value.trim().toLowerCase().replace(/[-\s]/g,''), a=ans.toLowerCase().replace(/[-\s]/g,'');
+            const ok=u===a||u.includes(a)||a.includes(u);
+            gs.total++;
+            if(ok){gs.correct++;gs.streak++;gs.xp+=5;inp.style.borderColor='var(--success)';inp.style.background='rgba(0,200,81,0.1)';fb.innerHTML='✅ Correct! +5 XP';fb.style.color='var(--success)';}
+            else{gs.streak=0;inp.style.borderColor='var(--error)';inp.style.background='rgba(255,68,68,0.1)';fb.innerHTML='❌ Answer: '+ans;fb.style.color='var(--error)';}
+            updateStats();
+        }
+
+        // ===== BOARD GAME ENGINE =====
+        const TOTAL_LEVELS = 10;
+        let currentLevel = 1;
+        let gameOver = false;
+        const gameAnswers = {1:'B',2:'B',3:'B',4:'A',5:'C',6:'C',7:'B',8:'B',9:'B',10:'B'};
+        const levelNames = {
+            1:['⚔️ Level 1','Answer correctly to advance!'],
+            2:['🛡️ Level 2','Answer correctly to advance!'],
+            3:['🗡️ Level 3','Answer correctly to advance!'],
+            4:['🔮 Level 4','Answer correctly to advance!'],
+            5:['🏹 Level 5','Answer correctly to advance!'],
+            6:['⚡ Level 6','Answer correctly to advance!'],
+            7:['🔥 Level 7','Answer correctly to advance!'],
+            8:['💎 Level 8','Answer correctly to advance!'],
+            9:['👑 Level 9','Answer correctly to advance!'],
+            10:['🐉 FINAL BOSS','Defeat the boss to win!']
+        };
+        const tileIcons = ['🏠','⚔️','🛡️','🗡️','🔮','🏹','⚡','🔥','💎','👑','🐉'];
+
+        function syncGameXP() {
+            const el = document.getElementById('game-xp-val');
+            el.textContent = gs.xp;
+            const display = document.getElementById('xp-display');
+            // Danger mode when XP is low
+            if (gs.xp <= 10 && gs.xp > 0) { display.classList.add('danger'); }
+            else { display.classList.remove('danger'); }
+        }
+
+        function showXPFloat(x, y, text, color) {
+            const f = document.createElement('div');
+            f.classList.add('xp-float');
+            f.textContent = text;
+            f.style.left = x + 'px';
+            f.style.top = y + 'px';
+            f.style.color = color;
+            document.body.appendChild(f);
+            setTimeout(() => f.remove(), 1300);
+        }
+
+        function animateXP(direction) {
+            const el = document.getElementById('game-xp-val');
+            el.classList.remove('xp-up','xp-down');
+            void el.offsetHeight;
+            el.classList.add(direction === 'up' ? 'xp-up' : 'xp-down');
+            setTimeout(() => el.classList.remove('xp-up','xp-down'), 600);
+        }
+
+        // Build the winding board
+        function buildBoard() {
+            const row1 = document.getElementById('brow-1');
+            const row2 = document.getElementById('brow-2');
+            row1.innerHTML = ''; row2.innerHTML = '';
+            for (let i = 0; i <= 5; i++) {
+                if (i > 0) { const c = document.createElement('div'); c.classList.add('board-connector'); c.id = 'bc-'+(i-1)+'-'+i; if(i < currentLevel) c.classList.add('done'); row1.appendChild(c); }
+                const t = document.createElement('div');
+                t.classList.add('board-tile'); t.id = 'bt-'+i;
+                if (i === 0) { t.classList.add('tile-start','tile-done'); t.innerHTML = '<span class="tile-num">🏠</span>'; }
+                else { t.innerHTML = '<span class="tile-num">'+i+'</span><span class="tile-icon">'+tileIcons[i]+'</span>'; if (i < currentLevel) t.classList.add('tile-done'); else if (i === currentLevel) t.classList.add('tile-current'); else t.classList.add('tile-locked'); }
+                row1.appendChild(t);
+            }
+            const turn1 = document.getElementById('bturn-1');
+            turn1.className = 'board-turn-line' + (currentLevel > 5 ? ' done' : '');
+            for (let i = 6; i <= 11; i++) {
+                if (i > 6) { const c = document.createElement('div'); c.classList.add('board-connector'); c.id = 'bc-'+(i-1)+'-'+i; if(i < currentLevel || (i<=11 && currentLevel>10)) c.classList.add('done'); row2.appendChild(c); }
+                const t = document.createElement('div');
+                t.classList.add('board-tile'); t.id = 'bt-'+i;
+                if (i === 11) { t.classList.add(currentLevel > 10 ? 'tile-done' : 'tile-locked'); t.innerHTML = '<span class="tile-num">🏆</span>'; }
+                else if (i === 10) { t.innerHTML = '<span class="tile-num">'+i+'</span><span class="tile-icon">🐉</span>'; t.classList.add('tile-boss'); if (i < currentLevel) t.classList.add('tile-done'); else if (i === currentLevel) t.classList.add('tile-current'); else t.classList.add('tile-locked'); }
+                else { t.innerHTML = '<span class="tile-num">'+i+'</span><span class="tile-icon">'+tileIcons[i]+'</span>'; if (i < currentLevel) t.classList.add('tile-done'); else if (i === currentLevel) t.classList.add('tile-current'); else t.classList.add('tile-locked'); }
+                row2.appendChild(t);
+            }
+        }
+
+        function updateLevelBar() {
+            document.getElementById('level-badge').textContent = currentLevel <= 10 ? currentLevel : '🏆';
+            document.getElementById('level-name').textContent = currentLevel <= 10 ? levelNames[currentLevel][0] : 'Victory!';
+            document.getElementById('level-desc').textContent = currentLevel <= 10 ? levelNames[currentLevel][1] : 'All levels complete!';
+            syncGameXP();
+        }
+
+        // Star burst effect
+        function spawnStars(el) {
+            const rect = el.getBoundingClientRect();
+            const container = document.createElement('div');
+            container.classList.add('star-burst');
+            container.style.left = rect.left + rect.width/2 + 'px';
+            container.style.top = rect.top + rect.height/2 + 'px';
+            container.style.position = 'fixed';
+            const emojis = ['⭐','✨','🌟','💫','🎉','🎊'];
+            for(let i=0;i<8;i++){
+                const s = document.createElement('div');
+                s.classList.add('star-particle');
+                s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+                const angle = (i/8)*Math.PI*2;
+                const dist = 60+Math.random()*60;
+                s.style.setProperty('--tx', Math.cos(angle)*dist+'px');
+                s.style.setProperty('--ty', Math.sin(angle)*dist+'px');
+                container.appendChild(s);
+            }
+            document.body.appendChild(container);
+            setTimeout(()=>container.remove(), 1200);
+        }
+
+        // Dice animation
+        function showDice(level) {
+            const overlay = document.getElementById('dice-overlay');
+            const dice = document.getElementById('dice-face');
+            const msg = document.getElementById('dice-msg');
+            overlay.classList.add('show');
+            const faces = ['🎲','⚔️','🛡️','🔮','⚡','🐉','💎','🎯','🏆','🌟'];
+            let count = 0;
+            const interval = setInterval(()=>{
+                dice.textContent = faces[Math.floor(Math.random()*faces.length)];
+                dice.style.animation = 'none'; dice.offsetHeight; dice.style.animation = 'diceRoll 0.3s ease-out';
+                count++;
+                if(count >= 8) {
+                    clearInterval(interval);
+                    dice.textContent = tileIcons[level];
+                    msg.textContent = levelNames[level][0];
+                    setTimeout(()=>{
+                        overlay.classList.remove('show');
+                        document.querySelectorAll('.game-question').forEach(q=>q.classList.remove('active'));
+                        document.getElementById('gq-'+level).classList.add('active');
+                        const popup = document.getElementById('gq-'+level).querySelector('.q-popup');
+                        popup.style.animation = 'none'; popup.offsetHeight; popup.style.animation = 'popIn 0.5s cubic-bezier(0.34,1.56,0.64,1)';
+                    }, 800);
+                }
+            }, 120);
+        }
+
+        // GAME OVER
+        function triggerGameOver() {
+            gameOver = true;
+            document.getElementById('game-area').style.display = 'none';
+            document.getElementById('level-bar').style.display = 'none';
+            document.getElementById('gameover-level').textContent = 'Level ' + currentLevel;
+            document.getElementById('gameover-screen').classList.add('show');
+            // Red screen flash
+            const flash = document.createElement('div');
+            flash.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(234,67,53,0.3);z-index:999;pointer-events:none;animation:redFlash 1s ease-out forwards;';
+            document.body.appendChild(flash);
+            setTimeout(()=>flash.remove(), 1200);
+        }
+
+        // RESTART
+        function restartGame() {
+            gameOver = false;
+            currentLevel = 1;
+            gs.xp = 0; gs.correct = 0; gs.total = 0; gs.streak = 0;
+            updateStats();
+            // Reset all questions
+            for(let i=1;i<=10;i++){
+                const card = document.getElementById('gqc-'+i);
+                const fb = document.getElementById('gq-fb-'+i);
+                card.classList.remove('answered','correct-flash','wrong-shake');
+                card.querySelectorAll('.option').forEach(o => o.classList.remove('disabled','wrong-answer','correct-answer'));
+                fb.classList.remove('correct','incorrect','show');
+                fb.querySelector('.feedback-header').innerHTML = '';
+            }
+            document.querySelectorAll('.game-question').forEach(q=>q.classList.remove('active'));
+            document.getElementById('gq-1').classList.add('active');
+            document.getElementById('game-area').style.display = 'block';
+            document.getElementById('level-bar').style.display = 'flex';
+            document.getElementById('gameover-screen').classList.remove('show');
+            document.getElementById('victory-screen').classList.remove('show');
+            buildBoard();
+            updateLevelBar();
+        }
+
+        function gameAnswer(level, el, selected) {
+            if (level !== currentLevel || gameOver) return;
+            const card = document.getElementById('gqc-'+level);
+            const fb = document.getElementById('gq-fb-'+level);
+            const opts = card.querySelectorAll('.option');
+            if (card.classList.contains('answered')) return;
+
+            const correct = selected === gameAnswers[level];
+            gs.total++;
+
+            if (correct) {
+                card.classList.add('answered');
+                gs.correct++; gs.streak++; gs.xp += 12;
+                el.classList.add('correct-answer');
+                opts.forEach(o => o.classList.add('disabled'));
+                card.classList.add('correct-flash');
+                fb.classList.add('correct','show');
+                fb.querySelector('.feedback-header').innerHTML = '✅ Correct! +12 XP — Advancing!';
+                spawnStars(el);
+                animateXP('up');
+                const rect = el.getBoundingClientRect();
+                showXPFloat(rect.left + rect.width/2, rect.top, '+12 XP', '#34A853');
+                updateStats(); syncGameXP();
+
+                setTimeout(() => {
+                    if (currentLevel < TOTAL_LEVELS) {
+                        currentLevel++;
+                        buildBoard(); updateLevelBar();
+                        document.querySelectorAll('.game-question').forEach(q=>q.classList.remove('active'));
+                        showDice(currentLevel);
+                    } else {
+                        // VICTORY!
+                        currentLevel = 11;
+                        buildBoard();
+                        document.getElementById('game-area').style.display = 'none';
+                        document.getElementById('level-bar').style.display = 'none';
+                        gs.xp += 100;
+                        updateStats();
+                        document.getElementById('victory-screen').classList.add('show');
+                        for(let i=0;i<80;i++){
+                            const c = document.createElement('div');
+                            const colors = ['#4285F4','#EA4335','#FBBC05','#34A853','#A259FF','#FF7043','#00BCD4','#ff6b9d'];
+                            c.style.cssText = 'position:fixed;pointer-events:none;z-index:9999;border-radius:3px;';
+                            c.style.width = (6+Math.random()*8)+'px'; c.style.height = (6+Math.random()*8)+'px';
+                            c.style.background = colors[Math.floor(Math.random()*colors.length)];
+                            c.style.left = Math.random()*100+'vw'; c.style.top = '-20px';
+                            c.style.animation = 'confettiFall '+(2+Math.random()*3)+'s ease-out forwards';
+                            c.style.animationDelay = Math.random()*2.5+'s';
+                            document.body.appendChild(c);
+                            setTimeout(()=>c.remove(),6000);
+                        }
+                    }
+                }, 1800);
+            } else {
+                // WRONG — deduct 10 XP
+                gs.streak = 0;
+                gs.xp = Math.max(0, gs.xp - 10);
+                el.classList.add('wrong-answer');
+                card.classList.add('wrong-shake');
+                animateXP('down');
+                const rect = el.getBoundingClientRect();
+                showXPFloat(rect.left + rect.width/2, rect.top, '-10 XP', '#EA4335');
+                updateStats(); syncGameXP();
+
+                if (gs.xp <= 0) {
+                    // GAME OVER
+                    opts.forEach(o => { o.classList.add('disabled'); if(o.querySelector('.option-letter').textContent===gameAnswers[level]) o.classList.add('correct-answer'); });
+                    fb.classList.add('incorrect','show');
+                    fb.querySelector('.feedback-header').innerHTML = '💀 XP hit 0! GAME OVER!';
+                    setTimeout(() => triggerGameOver(), 1500);
+                } else {
+                    // Still alive — let them try again
+                    setTimeout(() => {
+                        el.classList.remove('wrong-answer');
+                        card.classList.remove('wrong-shake');
+                    }, 900);
+                }
+            }
+        }
+
+        // Initialize board
+        buildBoard();
+        updateLevelBar();
+
+        // Animations CSS
+        const confStyle = document.createElement('style');
+        confStyle.textContent = '@keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}} @keyframes redFlash{0%{opacity:1;}100%{opacity:0;}}';
+        document.head.appendChild(confStyle);
+    </script>
+</body>
+</html>
