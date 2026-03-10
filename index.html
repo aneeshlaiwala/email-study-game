@@ -30,7 +30,7 @@
         }
         .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 0; }
         .particle { position: absolute; animation: mailFloat 18s infinite; opacity: 0.3; font-size: 1.2rem; pointer-events: none; }
-        .pop-score { position: fixed; pointer-events: none; z-index: 9999; font-family:'Fredoka One',cursive; font-size:1.1rem; color:var(--mail-yellow); animation: popScoreUp 1s ease-out forwards; text-shadow:0 2px 8px rgba(0,0,0,0.5); }
+        .pop-float-text { position: fixed; pointer-events: none; z-index: 9999; font-family:'Fredoka One',cursive; font-size:1.1rem; color:var(--mail-yellow); animation: popScoreUp 1s ease-out forwards; text-shadow:0 2px 8px rgba(0,0,0,0.5); }
         @keyframes popScoreUp { 0%{transform:translateY(0) scale(0.5);opacity:1;} 100%{transform:translateY(-70px) scale(1.3);opacity:0;} }
         @keyframes mailFloat {
             0%,100% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
@@ -1052,27 +1052,87 @@
                 <p style="color:#aaa; margin-bottom:8px;">Take a break and have some fun! Click each joke to reveal the punchline 🤣</p>
 
                 <h3 style="color:var(--mail-yellow); margin-bottom:18px; font-family:'Fredoka One',cursive;">🎯 Pop the Emails! Mini-Game</h3>
-                <p style="color:#aaa; margin-bottom:10px;">Tap the floating emails before they escape! Each pop = +1 XP. How many can you get in 30 seconds?</p>
+                <p style="color:#aaa; margin-bottom:15px;">Tap the floating emails before they escape! Each pop = +1 XP. Higher speed = more points per pop!</p>
+
+                <!-- SPEED LEVER -->
+                <div id="speed-lever-container" style="margin-bottom:18px;">
+                    <div style="display:flex; align-items:center; justify-content:center; gap:15px; margin-bottom:8px;">
+                        <span style="font-size:1.5rem;">🐢</span>
+                        <div style="position:relative; flex:1; max-width:350px;">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+                                <span id="sp-label-1" style="font-size:0.75rem; font-weight:700; color:var(--mail-green); transition:all 0.3s;">EASY</span>
+                                <span id="sp-label-2" style="font-size:0.75rem; font-weight:700; color:#667; transition:all 0.3s;">MEDIUM</span>
+                                <span id="sp-label-3" style="font-size:0.75rem; font-weight:700; color:#667; transition:all 0.3s;">INSANE</span>
+                            </div>
+                            <div style="position:relative; height:40px; background:linear-gradient(90deg, rgba(52,168,83,0.2), rgba(251,188,5,0.2), rgba(234,67,53,0.2)); border-radius:20px; border:2px solid rgba(255,255,255,0.15); overflow:visible;">
+                                <!-- Track markers -->
+                                <div style="position:absolute; top:50%; left:16.6%; transform:translate(-50%,-50%); width:12px; height:12px; border-radius:50%; background:var(--mail-green); border:2px solid rgba(255,255,255,0.3);"></div>
+                                <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:12px; height:12px; border-radius:50%; background:var(--mail-yellow); border:2px solid rgba(255,255,255,0.3);"></div>
+                                <div style="position:absolute; top:50%; left:83.3%; transform:translate(-50%,-50%); width:12px; height:12px; border-radius:50%; background:var(--mail-red); border:2px solid rgba(255,255,255,0.3);"></div>
+                                <!-- Lever handle -->
+                                <input type="range" min="1" max="3" value="1" id="speed-lever" style="
+                                    position:absolute; top:0; left:0; width:100%; height:100%;
+                                    -webkit-appearance:none; appearance:none;
+                                    background:transparent; cursor:pointer; margin:0; z-index:2;
+                                ">
+                            </div>
+                            <div style="text-align:center; margin-top:8px;">
+                                <span id="speed-info" style="font-family:'Fredoka One',cursive; font-size:1.1rem; color:var(--mail-green); transition:all 0.3s;">🐢 Easy Mode — +1 XP per pop</span>
+                            </div>
+                        </div>
+                        <span style="font-size:1.5rem;">🔥</span>
+                    </div>
+                </div>
+
+                <style>
+                    /* Custom lever/slider styling */
+                    #speed-lever::-webkit-slider-thumb {
+                        -webkit-appearance:none; appearance:none;
+                        width:44px; height:44px; border-radius:50%;
+                        background:linear-gradient(135deg, var(--mail-blue), var(--mail-purple));
+                        border:4px solid white;
+                        box-shadow: 0 4px 15px rgba(66,133,244,0.5), 0 0 25px rgba(162,89,255,0.3);
+                        cursor:grab; transition:box-shadow 0.3s, transform 0.2s;
+                        margin-top: -2px;
+                    }
+                    #speed-lever::-webkit-slider-thumb:active { cursor:grabbing; transform:scale(1.15); box-shadow: 0 4px 20px rgba(66,133,244,0.7), 0 0 35px rgba(162,89,255,0.5); }
+                    #speed-lever::-moz-range-thumb {
+                        width:44px; height:44px; border-radius:50%;
+                        background:linear-gradient(135deg, var(--mail-blue), var(--mail-purple));
+                        border:4px solid white;
+                        box-shadow: 0 4px 15px rgba(66,133,244,0.5);
+                        cursor:grab;
+                    }
+                    #speed-lever::-webkit-slider-runnable-track { height:40px; border-radius:20px; background:transparent; }
+                    #speed-lever::-moz-range-track { height:40px; border-radius:20px; background:transparent; }
+                    .speed-badge { display:inline-block; padding:4px 12px; border-radius:20px; font-size:0.8rem; font-weight:700; margin-left:8px; animation:speedBadgePulse 1.5s ease-in-out infinite; }
+                    @keyframes speedBadgePulse { 0%,100%{opacity:1;} 50%{opacity:0.7;} }
+                </style>
 
                 <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
-                    <div class="fun-counter" style="margin:0; flex:1; min-width:120px;">
+                    <div class="fun-counter" style="margin:0; flex:1; min-width:100px;">
                         <span class="fc-label">💥 Popped:</span>
                         <span class="fc-val" id="pop-count">0</span>
                     </div>
-                    <div class="fun-counter" style="margin:0; flex:1; min-width:120px; border-color:var(--mail-orange);">
+                    <div class="fun-counter" style="margin:0; flex:1; min-width:100px; border-color:var(--mail-orange);">
                         <span class="fc-label" style="color:var(--mail-orange);">⏱️ Time:</span>
                         <span class="fc-val" id="pop-timer" style="color:var(--mail-orange);">30</span>
+                    </div>
+                    <div class="fun-counter" style="margin:0; flex:1; min-width:100px; border-color:var(--mail-green);">
+                        <span class="fc-label" style="color:var(--mail-green);">⭐ Score:</span>
+                        <span class="fc-val" id="pop-score" style="color:var(--mail-green);">0</span>
                     </div>
                     <button class="btn btn-primary" id="pop-start-btn" onclick="startPopGame()" style="flex-shrink:0;">▶️ Start!</button>
                 </div>
 
                 <div id="pop-arena" style="position:relative; width:100%; height:300px; background:rgba(0,0,0,0.3); border-radius:18px; border:2px solid rgba(66,133,244,0.3); overflow:hidden; cursor:crosshair; user-select:none; -webkit-user-select:none;">
-                    <div id="pop-msg" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; color:#556; font-size:1.1rem; font-weight:600;">Press <strong style="color:var(--mail-blue);">Start</strong> to begin! 🎯</div>
+                    <div id="pop-msg" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; color:#556; font-size:1.1rem; font-weight:600;">Choose your speed and press <strong style="color:var(--mail-blue);">Start</strong>! 🎯</div>
                 </div>
 
                 <div id="pop-result" style="display:none; text-align:center; padding:20px; margin-top:15px; background:rgba(52,168,83,0.1); border-radius:15px; border:1px solid rgba(52,168,83,0.3);">
                     <p style="font-family:'Fredoka One',cursive; font-size:1.4rem; color:var(--mail-yellow);">⏱️ Time's Up!</p>
-                    <p style="font-size:1.2rem; margin-top:8px;">You popped <strong style="color:var(--mail-green);" id="pop-final">0</strong> emails!</p>
+                    <p style="font-size:1.2rem; margin-top:8px;">You popped <strong style="color:var(--mail-green);" id="pop-final-count">0</strong> emails for <strong style="color:var(--mail-yellow);" id="pop-final-score">0</strong> points!</p>
+                    <p id="pop-rank" style="font-family:'Fredoka One',cursive; font-size:1.1rem; margin-top:8px;"></p>
                     <button class="btn btn-primary" onclick="startPopGame()" style="margin-top:12px;">🔄 Play Again</button>
                 </div>
 
@@ -1592,41 +1652,75 @@
             updateStats();
         }
 
-        // ===== POP THE EMAILS MINI-GAME =====
+        // ===== POP THE EMAILS MINI-GAME WITH SPEED LEVELS =====
         let popCount = 0;
+        let popScore = 0;
         let popTimer = null;
         let popTimeLeft = 30;
         let popGameActive = false;
         const popEmojis = ['📧','📬','📨','📮','💌','✉️','📎','📤','📥','@','🔑','💻'];
+
+        // Speed configs: [spawnRate ms, lifespan ms, xpPerPop, label]
+        const speedConfigs = {
+            1: { spawn:700, life:3500, xp:1, label:'Easy', color:'var(--mail-green)', emoji:'🐢' },
+            2: { spawn:420, life:2200, xp:2, label:'Medium', color:'var(--mail-yellow)', emoji:'⚡' },
+            3: { spawn:250, life:1300, xp:3, label:'Insane', color:'var(--mail-red)', emoji:'🔥' }
+        };
+
+        // Lever interaction
+        const lever = document.getElementById('speed-lever');
+        lever.addEventListener('input', updateSpeedDisplay);
+        function updateSpeedDisplay() {
+            const v = parseInt(lever.value);
+            const cfg = speedConfigs[v];
+            const info = document.getElementById('speed-info');
+            info.textContent = cfg.emoji + ' ' + cfg.label + ' Mode — +' + cfg.xp + ' XP per pop';
+            info.style.color = cfg.color;
+            // Highlight active label
+            for(let i=1;i<=3;i++) {
+                const lbl = document.getElementById('sp-label-'+i);
+                lbl.style.color = i===v ? speedConfigs[i].color : '#667';
+                lbl.style.fontSize = i===v ? '0.85rem' : '0.75rem';
+                lbl.style.textShadow = i===v ? '0 0 10px currentColor' : 'none';
+            }
+            // Change arena border color to match
+            document.getElementById('pop-arena').style.borderColor = cfg.color;
+        }
 
         function startPopGame() {
             const arena = document.getElementById('pop-arena');
             const msg = document.getElementById('pop-msg');
             const result = document.getElementById('pop-result');
             const btn = document.getElementById('pop-start-btn');
+            const leverContainer = document.getElementById('speed-lever-container');
+            const speed = parseInt(lever.value);
+            const cfg = speedConfigs[speed];
 
             // Reset
-            popCount = 0;
-            popTimeLeft = 30;
-            popGameActive = true;
+            popCount = 0; popScore = 0; popTimeLeft = 30; popGameActive = true;
             document.getElementById('pop-count').textContent = '0';
+            document.getElementById('pop-score').textContent = '0';
             document.getElementById('pop-timer').textContent = '30';
+            document.getElementById('pop-timer').style.color = 'var(--mail-orange)';
             result.style.display = 'none';
             msg.style.display = 'none';
             btn.style.display = 'none';
+            leverContainer.style.opacity = '0.4';
+            leverContainer.style.pointerEvents = 'none';
             arena.innerHTML = '';
             arena.appendChild(msg);
+            arena.style.borderColor = cfg.color;
 
-            // Spawn targets
+            // Spawn targets at configured rate
             const spawnInterval = setInterval(() => {
                 if (!popGameActive) { clearInterval(spawnInterval); return; }
-                spawnPopTarget(arena);
-            }, 600);
+                spawnPopTarget(arena, cfg);
+            }, cfg.spawn);
 
             // Initial burst
-            for(let i=0;i<4;i++) setTimeout(()=>spawnPopTarget(arena), i*150);
+            for(let i=0;i<3;i++) setTimeout(()=>spawnPopTarget(arena, cfg), i*120);
 
-            // Timer
+            // Countdown
             popTimer = setInterval(() => {
                 popTimeLeft--;
                 document.getElementById('pop-timer').textContent = popTimeLeft;
@@ -1635,24 +1729,32 @@
                     clearInterval(popTimer);
                     clearInterval(spawnInterval);
                     popGameActive = false;
-                    // Show results
                     arena.innerHTML = '';
                     arena.appendChild(msg);
                     msg.style.display = 'block';
                     msg.innerHTML = '🎉 Game Over!';
-                    document.getElementById('pop-final').textContent = popCount;
+                    document.getElementById('pop-final-count').textContent = popCount;
+                    document.getElementById('pop-final-score').textContent = popScore;
+                    // Rank
+                    const rank = document.getElementById('pop-rank');
+                    if(popScore >= 60) { rank.textContent = '🏆 LEGENDARY! You are an Email Ninja!'; rank.style.color = 'var(--mail-yellow)'; }
+                    else if(popScore >= 40) { rank.textContent = '🥇 Amazing! Super fast fingers!'; rank.style.color = 'var(--mail-green)'; }
+                    else if(popScore >= 20) { rank.textContent = '🥈 Nice! Keep practicing!'; rank.style.color = 'var(--mail-blue)'; }
+                    else { rank.textContent = '🥉 Good start! Try a harder speed!'; rank.style.color = 'var(--mail-purple)'; }
                     result.style.display = 'block';
                     btn.style.display = 'inline-flex';
+                    leverContainer.style.opacity = '1';
+                    leverContainer.style.pointerEvents = 'auto';
                     document.getElementById('pop-timer').style.color = 'var(--mail-orange)';
                 }
             }, 1000);
         }
 
-        function spawnPopTarget(arena) {
+        function spawnPopTarget(arena, cfg) {
             if(!popGameActive) return;
             const t = document.createElement('div');
             const emoji = popEmojis[Math.floor(Math.random()*popEmojis.length)];
-            const size = 38 + Math.random()*20;
+            const size = 36 + Math.random()*18;
             const maxX = arena.clientWidth - size - 10;
             const maxY = arena.clientHeight - size - 10;
             t.textContent = emoji;
@@ -1668,35 +1770,32 @@
                 border-radius:50%;
                 cursor:pointer;
                 animation:popTargetAppear 0.3s cubic-bezier(0.34,1.56,0.64,1);
-                transition:transform 0.1s;
+                transition:transform 0.1s, opacity 0.2s;
                 user-select:none; -webkit-user-select:none;
                 -webkit-tap-highlight-color:transparent;
             `;
 
             function handlePop(e) {
-                e.preventDefault();
-                e.stopPropagation();
-                if(!popGameActive) return;
+                e.preventDefault(); e.stopPropagation();
+                if(!popGameActive || t.dataset.popped) return;
+                t.dataset.popped = 'true';
                 popCount++;
-                gs.xp += 1;
+                popScore += cfg.xp;
+                gs.xp += cfg.xp;
                 updateStats();
                 document.getElementById('pop-count').textContent = popCount;
-
-                // Pop animation
+                document.getElementById('pop-score').textContent = popScore;
                 t.style.transform = 'scale(1.8)';
                 t.style.opacity = '0';
                 t.style.pointerEvents = 'none';
-
-                // Float score
                 const rect = t.getBoundingClientRect();
                 const s = document.createElement('div');
-                s.classList.add('pop-score');
-                s.textContent = '+1 ⭐';
+                s.classList.add('pop-float-text');
+                s.textContent = '+' + cfg.xp + ' ⭐';
                 s.style.left = rect.left + rect.width/2 + 'px';
                 s.style.top = rect.top + 'px';
                 document.body.appendChild(s);
                 setTimeout(()=>s.remove(), 1100);
-
                 setTimeout(()=>t.remove(), 200);
             }
 
@@ -1704,18 +1803,16 @@
             t.addEventListener('touchstart', handlePop, {passive:false});
             arena.appendChild(t);
 
-            // Auto-remove after 2.5-4 seconds if not popped
-            const lifespan = 2500 + Math.random()*1500;
+            // Auto-remove after lifespan
             setTimeout(() => {
-                if(t.parentNode && popGameActive) {
+                if(t.parentNode && popGameActive && !t.dataset.popped) {
                     t.style.opacity = '0';
                     t.style.transform = 'scale(0.3)';
                     setTimeout(()=>t.remove(), 300);
                 }
-            }, lifespan);
+            }, cfg.life);
         }
 
-        // Add pop target animation
         const popTargetStyle = document.createElement('style');
         popTargetStyle.textContent = '@keyframes popTargetAppear{from{transform:scale(0) rotate(-90deg);opacity:0;}to{transform:scale(1) rotate(0);opacity:1;}}';
         document.head.appendChild(popTargetStyle);
