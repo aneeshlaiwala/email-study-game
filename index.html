@@ -29,7 +29,9 @@
             overflow-x: hidden;
         }
         .particles { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden; z-index: 0; }
-        .particle { position: absolute; animation: mailFloat 18s infinite; opacity: 0.45; font-size: 1.2rem; }
+        .particle { position: absolute; animation: mailFloat 18s infinite; opacity: 0.3; font-size: 1.2rem; pointer-events: none; }
+        .pop-score { position: fixed; pointer-events: none; z-index: 9999; font-family:'Fredoka One',cursive; font-size:1.1rem; color:var(--mail-yellow); animation: popScoreUp 1s ease-out forwards; text-shadow:0 2px 8px rgba(0,0,0,0.5); }
+        @keyframes popScoreUp { 0%{transform:translateY(0) scale(0.5);opacity:1;} 100%{transform:translateY(-70px) scale(1.3);opacity:0;} }
         @keyframes mailFloat {
             0%,100% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
             10% { opacity: 0.45; } 90% { opacity: 0.45; }
@@ -269,7 +271,8 @@
             font-family: 'Fira Code', monospace; font-size: 1.3rem;
         }
         .email-visual .username { color: var(--mail-green); text-decoration: underline; }
-        .email-visual .at-symbol { color: var(--mail-red); font-weight: 700; font-size: 1.5rem; }
+        .email-visual .at-symbol { color: #FF4444; font-weight: 900; font-size: 2rem; text-shadow: 0 0 15px rgba(255,68,68,0.8), 0 0 30px rgba(255,68,68,0.4); padding: 0 4px; background: rgba(255,68,68,0.15); border-radius: 8px; display: inline-block; animation: atPulse 2s ease-in-out infinite; }
+        @keyframes atPulse { 0%,100%{text-shadow:0 0 15px rgba(255,68,68,0.8),0 0 30px rgba(255,68,68,0.4);} 50%{text-shadow:0 0 25px rgba(255,68,68,1),0 0 50px rgba(255,68,68,0.6);} }
         .email-visual .domain { color: var(--mail-blue); text-decoration: underline; }
         .email-label { font-size: 0.85rem; margin-top: 8px; }
         /* Emoticon Table */
@@ -283,13 +286,59 @@
         .btn-primary { background: linear-gradient(135deg, var(--mail-blue), var(--mail-green)); color: white; box-shadow: 0 5px 20px rgba(66,133,244,0.4); }
         .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(66,133,244,0.5); }
         @media print { .print-btn, .nav-tabs, .scoreboard, .particles { display: none !important; } .section { display: block !important; } body { background: white; color: black; } }
-        @media (max-width: 600px) {
-            .container { padding: 10px; } .card, .question-card { padding: 15px; }
-            .scoreboard { gap: 12px; } .score-item { padding: 10px 18px; }
-            .nav-tab { padding: 9px 14px; font-size: 0.85rem; }
-            .sub-nav-btn { padding: 8px 12px; font-size: 0.8rem; }
+        @media (max-width: 768px) {
+            .container { padding: 12px; }
+            .header { padding: 25px 10px; }
+            .header h1 { font-size: 1.6rem; }
+            .header .subtitle { font-size: 0.95rem; }
+            .scoreboard { gap: 10px; }
+            .score-item { padding: 10px 16px; font-size: 0.9rem; }
+            .score-item .value { font-size: 1.1rem; }
+            .nav-tabs { gap: 6px; }
+            .nav-tab { padding: 9px 13px; font-size: 0.82rem; }
+            .sub-nav { gap: 6px; }
+            .sub-nav-btn { padding: 8px 11px; font-size: 0.78rem; }
+            .card, .question-card { padding: 18px; border-radius: 16px; }
+            .card-title { font-size: 1.25rem; }
+            .comparison-table { font-size: 0.85rem; display: block; overflow-x: auto; }
+            .comparison-table th, .comparison-table td { padding: 10px 12px; white-space: nowrap; }
+            .email-visual { font-size: 1rem; padding: 18px 12px; }
+            .email-visual .at-symbol { font-size: 1.5rem; }
+            .email-label { font-size: 0.75rem; }
             .odd-options { grid-template-columns: 1fr; }
-            .emote-grid { grid-template-columns: repeat(2, 1fr); }
+            .emote-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+            .emote-item { padding: 10px; }
+            .option { padding: 12px 15px; font-size: 0.95rem; }
+            .option-letter { width: 30px; height: 30px; font-size: 0.9rem; }
+            .tf-options { gap: 10px; }
+            .tf-btn { padding: 10px 22px; font-size: 0.9rem; }
+            .inline-answer { flex-direction: column; align-items: stretch; }
+            .inline-input { width: 100%; }
+            .inline-feedback { margin-left: 0; margin-top: 8px; }
+        }
+        @media (max-width: 500px) {
+            .container { padding: 8px; }
+            .header h1 { font-size: 1.3rem; }
+            .scoreboard { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
+            .score-item { padding: 8px 14px; }
+            .score-item .icon { font-size: 1.2rem; }
+            .score-item .value { font-size: 1rem; }
+            .score-item .label { font-size: 0.8rem; }
+            .nav-tabs { gap: 5px; }
+            .nav-tab { padding: 8px 10px; font-size: 0.75rem; }
+            .card, .question-card { padding: 14px; margin-bottom: 18px; }
+            .card-title { font-size: 1.1rem; gap: 6px; }
+            .concept-box, .example-box, .fun-fact, .warning-box, .tip-box { padding: 14px; margin: 14px 0; }
+            .concept-box h3 { font-size: 1.05rem; }
+            .formula-box { padding: 14px; font-size: 0.95rem; }
+            .question-text { font-size: 1rem; }
+            .option { padding: 11px 13px; }
+            .email-visual { font-size: 0.85rem; padding: 15px 10px; word-break: break-all; }
+            .email-visual .at-symbol { font-size: 1.3rem; }
+            .def-term { font-size: 1rem; }
+            .cheat-item { padding: 12px; }
+            .cheat-item h4 { font-size: 1rem; }
+            .print-btn { padding: 10px 15px; font-size: 0.85rem; bottom: 12px; right: 12px; }
         }
     </style>
 </head>
@@ -314,6 +363,7 @@
             <button class="nav-tab" data-section="mcq">🎮 MCQ Challenge</button>
             <button class="nav-tab" data-section="practice">✏️ Practice Arena</button>
             <button class="nav-tab" data-section="adventure">🏰 Inbox Quest</button>
+            <button class="nav-tab" data-section="funzone">😂 Fun Zone</button>
         </nav>
 
         <!-- ===== LEARN SECTION ===== -->
@@ -854,6 +904,44 @@
                 @keyframes xpPulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.1);} }
                 .game-question { display:none; }
                 .game-question.active { display:block; }
+                /* Board game & fun zone mobile */
+                @media (max-width: 768px) {
+                    .board-container { padding: 18px 12px; }
+                    .board-title { font-size: 1.4rem; }
+                    .board-subtitle { font-size: 0.85rem; }
+                    .board-tile { width: 44px; height: 44px; font-size: 0.85rem; border-radius: 11px; }
+                    .board-tile .tile-icon { font-size: 0.7rem; top: -6px; right: -3px; }
+                    .level-bar { flex-wrap: wrap; gap: 10px; padding: 12px 15px; }
+                    .level-badge { width: 40px; height: 40px; font-size: 1.2rem; }
+                    .level-name { font-size: 1rem; }
+                    .xp-display { padding: 8px 14px; }
+                    .xp-val { font-size: 1.2rem; }
+                    .q-popup { padding: 20px 15px; }
+                    .dice { width: 80px; height: 80px; font-size: 2.5rem; }
+                    .victory-crown, .gameover-skull { font-size: 3.5rem; }
+                    .victory-title, .gameover-title { font-size: 1.6rem; }
+                    .joke-card { padding: 18px; }
+                    .joke-q { font-size: 1.05rem; }
+                    .emoji-puzzle { font-size: 2rem; letter-spacing: 5px; }
+                    .emoji-answer-input { width: 100%; margin-bottom: 8px; }
+                    .emoji-check { width: 100%; margin-left: 0; margin-top: 5px; padding: 12px; }
+                    .fun-counter { flex-direction: column; gap: 8px; }
+                    #pop-arena { height: 250px !important; }
+                }
+                @media (max-width: 500px) {
+                    #pop-arena { height: 220px !important; }
+                    .board-tile { width: 34px; height: 34px; font-size: 0.7rem; border-radius: 8px; border-width: 2px; }
+                    .board-tile .tile-icon { display: none; }
+                    .board-connector { margin: 0 1px; }
+                    .board-turn { height: 18px; }
+                    .level-bar { gap: 8px; padding: 10px 12px; }
+                    .level-badge { width: 34px; height: 34px; font-size: 1rem; }
+                    .level-name { font-size: 0.85rem; }
+                    .level-desc { font-size: 0.75rem; }
+                    .q-popup { padding: 14px 11px; border-radius: 16px; }
+                    .q-popup .options .option { padding: 11px 13px; font-size: 0.92rem; }
+                    .dice { width: 70px; height: 70px; font-size: 2rem; }
+                }
             </style>
 
             <div class="board-container">
@@ -933,20 +1021,209 @@
                 </div>
             </div>
         </section>
+
+        <!-- ===== FUN ZONE ===== -->
+        <section class="section" id="funzone">
+            <style>
+                .joke-card { background: linear-gradient(145deg, #1a2244, #162040); border-radius: 20px; padding: 25px; margin-bottom: 20px; border: 2px solid rgba(251,188,5,0.25); cursor: pointer; transition: all 0.4s ease; position: relative; overflow: hidden; }
+                .joke-card::before { content:''; position:absolute; top:0;left:0;right:0;height:4px; background:linear-gradient(90deg, var(--mail-yellow), var(--mail-orange), var(--mail-red)); }
+                .joke-card:hover { border-color: var(--mail-yellow); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(251,188,5,0.15); }
+                .joke-q { font-size: 1.15rem; font-weight: 700; color: var(--mail-yellow); margin-bottom: 12px; display: flex; align-items: flex-start; gap: 10px; }
+                .joke-a { font-size: 1.1rem; color: var(--mail-green); font-weight: 600; padding: 12px 18px; background: rgba(52,168,83,0.1); border-radius: 12px; border: 1px solid rgba(52,168,83,0.25); display: none; animation: jokeReveal 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+                .joke-a.show { display: block; }
+                @keyframes jokeReveal { from{transform:scale(0.8) translateY(-10px);opacity:0;} to{transform:scale(1) translateY(0);opacity:1;} }
+                .joke-tap { font-size: 0.8rem; color: #667; text-align: center; margin-top: 8px; }
+                .joke-tap.hide { display: none; }
+                .fun-counter { display:flex; align-items:center; justify-content:center; gap:15px; margin:20px 0; padding:15px; background:rgba(162,89,255,0.1); border-radius:15px; border:1px solid rgba(162,89,255,0.3); }
+                .fun-counter .fc-label { color:var(--mail-purple); font-weight:700; font-size:1.1rem; }
+                .fun-counter .fc-val { font-family:'Fira Code',monospace; font-size:1.8rem; font-weight:800; color:var(--mail-yellow); }
+                .did-you-know { background:linear-gradient(135deg, rgba(0,188,212,0.1), rgba(66,133,244,0.08)); border-radius:15px; padding:20px; margin:20px 0; border:1px solid rgba(0,188,212,0.3); }
+                .dyk-title { color:var(--mail-teal); font-family:'Fredoka One',cursive; font-size:1.2rem; margin-bottom:10px; }
+                .emoji-quiz-card { background:rgba(255,255,255,0.05); border-radius:15px; padding:20px; margin:15px 0; border:2px solid rgba(255,255,255,0.1); text-align:center; }
+                .emoji-puzzle { font-size:2.5rem; letter-spacing:8px; margin:15px 0; }
+                .emoji-answer-input { background:rgba(255,255,255,0.1); border:2px solid rgba(66,133,244,0.4); border-radius:10px; padding:10px 18px; font-size:1rem; color:var(--text-light); font-family:'Quicksand',sans-serif; width:220px; text-align:center; }
+                .emoji-answer-input:focus { outline:none; border-color:var(--mail-blue); }
+                .emoji-check { padding:10px 20px; background:var(--mail-blue); border:none; border-radius:10px; color:white; font-weight:700; cursor:pointer; margin-left:8px; font-family:'Quicksand',sans-serif; }
+                .emoji-fb { margin-top:10px; font-weight:700; min-height:24px; }
+            </style>
+
+            <div class="card">
+                <h2 class="card-title">😂 Fun Zone — LOL Break!</h2>
+                <p style="color:#aaa; margin-bottom:8px;">Take a break and have some fun! Click each joke to reveal the punchline 🤣</p>
+
+                <h3 style="color:var(--mail-yellow); margin-bottom:18px; font-family:'Fredoka One',cursive;">🎯 Pop the Emails! Mini-Game</h3>
+                <p style="color:#aaa; margin-bottom:10px;">Tap the floating emails before they escape! Each pop = +1 XP. How many can you get in 30 seconds?</p>
+
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+                    <div class="fun-counter" style="margin:0; flex:1; min-width:120px;">
+                        <span class="fc-label">💥 Popped:</span>
+                        <span class="fc-val" id="pop-count">0</span>
+                    </div>
+                    <div class="fun-counter" style="margin:0; flex:1; min-width:120px; border-color:var(--mail-orange);">
+                        <span class="fc-label" style="color:var(--mail-orange);">⏱️ Time:</span>
+                        <span class="fc-val" id="pop-timer" style="color:var(--mail-orange);">30</span>
+                    </div>
+                    <button class="btn btn-primary" id="pop-start-btn" onclick="startPopGame()" style="flex-shrink:0;">▶️ Start!</button>
+                </div>
+
+                <div id="pop-arena" style="position:relative; width:100%; height:300px; background:rgba(0,0,0,0.3); border-radius:18px; border:2px solid rgba(66,133,244,0.3); overflow:hidden; cursor:crosshair; user-select:none; -webkit-user-select:none;">
+                    <div id="pop-msg" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); text-align:center; color:#556; font-size:1.1rem; font-weight:600;">Press <strong style="color:var(--mail-blue);">Start</strong> to begin! 🎯</div>
+                </div>
+
+                <div id="pop-result" style="display:none; text-align:center; padding:20px; margin-top:15px; background:rgba(52,168,83,0.1); border-radius:15px; border:1px solid rgba(52,168,83,0.3);">
+                    <p style="font-family:'Fredoka One',cursive; font-size:1.4rem; color:var(--mail-yellow);">⏱️ Time's Up!</p>
+                    <p style="font-size:1.2rem; margin-top:8px;">You popped <strong style="color:var(--mail-green);" id="pop-final">0</strong> emails!</p>
+                    <button class="btn btn-primary" onclick="startPopGame()" style="margin-top:12px;">🔄 Play Again</button>
+                </div>
+
+                <h3 style="color:var(--mail-yellow); margin:30px 0 18px; font-family:'Fredoka One',cursive;">🤣 E-mail & Computer Jokes</h3>
+
+                <div class="joke-card" onclick="revealJoke(this)">
+                    <div class="joke-q">🤔 Why did the email break up with the letter?</div>
+                    <div class="joke-a">Because the letter had too much "attachment" issues! 📎😂</div>
+                    <div class="joke-tap">👆 Tap to reveal answer!</div>
+                </div>
+
+                <div class="joke-card" onclick="revealJoke(this)">
+                    <div class="joke-q">🤔 What did the computer say when it got a virus?</div>
+                    <div class="joke-a">"I'm feeling a bit byte-ish today!" 🤒💻</div>
+                    <div class="joke-tap">👆 Tap to reveal answer!</div>
+                </div>
+
+                <div class="joke-card" onclick="revealJoke(this)">
+                    <div class="joke-q">🤔 Why don't emails ever win races?</div>
+                    <div class="joke-a">Because they always get stuck in SPAM! 🏃‍♂️🚫</div>
+                    <div class="joke-tap">👆 Tap to reveal answer!</div>
+                </div>
+
+                <div class="joke-card" onclick="revealJoke(this)">
+                    <div class="joke-q">🤔 What's a computer's favourite snack?</div>
+                    <div class="joke-a">Microchips! 🍟💾</div>
+                    <div class="joke-tap">👆 Tap to reveal answer!</div>
+                </div>
+
+                <div class="joke-card" onclick="revealJoke(this)">
+                    <div class="joke-q">🤔 Why was the email so good at school?</div>
+                    <div class="joke-a">Because it always had the right SUBJECT! 📚✉️</div>
+                    <div class="joke-tap">👆 Tap to reveal answer!</div>
+                </div>
+
+                <div class="joke-card" onclick="revealJoke(this)">
+                    <div class="joke-q">🤔 What do you call a password that's feeling sad?</div>
+                    <div class="joke-a">A pass-WORD that needs a pass-HUG! 🔑🤗</div>
+                    <div class="joke-tap">👆 Tap to reveal answer!</div>
+                </div>
+
+                <div class="joke-card" onclick="revealJoke(this)">
+                    <div class="joke-q">🤔 Why did the @ symbol go to the doctor?</div>
+                    <div class="joke-a">It was feeling "at" a loss! @😷</div>
+                    <div class="joke-tap">👆 Tap to reveal answer!</div>
+                </div>
+
+                <div class="joke-card" onclick="revealJoke(this)">
+                    <div class="joke-q">🤔 Teacher: "What's the full form of LOL?"<br>Student: "LOL = Lots Of Learning!"</div>
+                    <div class="joke-a">Teacher: "No, it means Laughing Out Loud!"<br>Student: "Well, I'm LOL-ing at my test score then!" 📝😂</div>
+                    <div class="joke-tap">👆 Tap to reveal answer!</div>
+                </div>
+
+                <div class="joke-card" onclick="revealJoke(this)">
+                    <div class="joke-q">🤔 Why did the Inbox go to therapy?</div>
+                    <div class="joke-a">It had too much unread emotional baggage! 📥😭</div>
+                    <div class="joke-tap">👆 Tap to reveal answer!</div>
+                </div>
+
+                <div class="joke-card" onclick="revealJoke(this)">
+                    <div class="joke-q">🤔 What did Cc say to Bcc?</div>
+                    <div class="joke-a">"Why are you always hiding? Stop being so BLIND about it!" 🙈💌</div>
+                    <div class="joke-tap">👆 Tap to reveal answer!</div>
+                </div>
+
+                <!-- Emoji Guessing Game -->
+                <h3 style="color:var(--mail-purple); margin:30px 0 18px; font-family:'Fredoka One',cursive;">🧩 Guess the E-mail Word from Emojis!</h3>
+                <p style="color:#aaa; margin-bottom:15px;">Can you figure out the e-mail related word from just emojis? 🧠</p>
+
+                <div class="emoji-quiz-card">
+                    <div class="emoji-puzzle">📥 📧 📬</div>
+                    <p style="color:#aaa; margin-bottom:10px;">The place where received emails land...</p>
+                    <input type="text" class="emoji-answer-input" id="eq-1" placeholder="Type your guess...">
+                    <button class="emoji-check" onclick="checkEmoji(1,'inbox')">Check</button>
+                    <div class="emoji-fb" id="eq-fb-1"></div>
+                </div>
+
+                <div class="emoji-quiz-card">
+                    <div class="emoji-puzzle">🚫 📧 🗑️</div>
+                    <p style="color:#aaa; margin-bottom:10px;">Unwanted emails go here...</p>
+                    <input type="text" class="emoji-answer-input" id="eq-2" placeholder="Type your guess...">
+                    <button class="emoji-check" onclick="checkEmoji(2,'spam')">Check</button>
+                    <div class="emoji-fb" id="eq-fb-2"></div>
+                </div>
+
+                <div class="emoji-quiz-card">
+                    <div class="emoji-puzzle">📎 📄 📧</div>
+                    <p style="color:#aaa; margin-bottom:10px;">A file sent along with an email...</p>
+                    <input type="text" class="emoji-answer-input" id="eq-3" placeholder="Type your guess...">
+                    <button class="emoji-check" onclick="checkEmoji(3,'attachment')">Check</button>
+                    <div class="emoji-fb" id="eq-fb-3"></div>
+                </div>
+
+                <div class="emoji-quiz-card">
+                    <div class="emoji-puzzle">😊 😢 😡 🤣</div>
+                    <p style="color:#aaa; margin-bottom:10px;">Keyboard symbols that show feelings...</p>
+                    <input type="text" class="emoji-answer-input" id="eq-4" placeholder="Type your guess...">
+                    <button class="emoji-check" onclick="checkEmoji(4,'emoticons')">Check</button>
+                    <div class="emoji-fb" id="eq-fb-4"></div>
+                </div>
+
+                <div class="emoji-quiz-card">
+                    <div class="emoji-puzzle">🔑 👤 🔓</div>
+                    <p style="color:#aaa; margin-bottom:10px;">You need this + username to access your account...</p>
+                    <input type="text" class="emoji-answer-input" id="eq-5" placeholder="Type your guess...">
+                    <button class="emoji-check" onclick="checkEmoji(5,'password')">Check</button>
+                    <div class="emoji-fb" id="eq-fb-5"></div>
+                </div>
+
+                <!-- Did You Know -->
+                <h3 style="color:var(--mail-teal); margin:30px 0 18px; font-family:'Fredoka One',cursive;">💡 Did You Know?</h3>
+
+                <div class="did-you-know">
+                    <div class="dyk-title">📧 The first email EVER</div>
+                    <p>The first email was sent by <strong style="color:var(--mail-blue);">Ray Tomlinson</strong> in 1971. What did it say? He doesn't remember! He said it was probably something like <strong>"QWERTYUIOP"</strong> — just random keys! Talk about an underwhelming first message! 😂</p>
+                </div>
+
+                <div class="did-you-know">
+                    <div class="dyk-title">🌍 Emails sent per day</div>
+                    <p>Over <strong style="color:var(--mail-yellow);">350 BILLION</strong> emails are sent every single day worldwide! That's about 45 emails for every person on Earth — including babies! 👶📧</p>
+                </div>
+
+                <div class="did-you-know">
+                    <div class="dyk-title">🐌 Snail Mail vs Email</div>
+                    <p>A regular letter takes <strong>3-5 days</strong> to arrive. An email takes about <strong>1-2 seconds</strong>. That means email is roughly <strong style="color:var(--mail-green);">250,000 times faster</strong> than snail mail! 🚀</p>
+                </div>
+
+                <div class="did-you-know">
+                    <div class="dyk-title">📎 The most expensive email ever</div>
+                    <p>In 2009, someone accidentally sent a company-wide email that caused a <strong style="color:var(--mail-red);">$1 billion</strong> stock market drop! Always double-check before hitting Send! 😱</p>
+                </div>
+
+                <div class="did-you-know">
+                    <div class="dyk-title">🎂 Gmail's birthday prank</div>
+                    <p>Gmail was launched on <strong style="color:var(--mail-blue);">April 1, 2004</strong> — April Fools' Day! Everyone thought it was a joke because it offered 1GB of free storage, which was <strong>100x more</strong> than competitors. It was real though! 🤡✅</p>
+                </div>
+            </div>
+        </section>
     </div>
 
     <script>
-        // Particles
+        // Particles - decorative background only
         const symbols = ['📧','📬','📨','📮','💌','✉️','📎','@','📤','📥','💻','🔑','📋','😊','🔤','📝'];
         const pC = document.getElementById('particles');
-        for (let i = 0; i < 22; i++) {
+        for (let i = 0; i < 18; i++) {
             const p = document.createElement('div');
             p.classList.add('particle');
             p.textContent = symbols[Math.floor(Math.random()*symbols.length)];
             p.style.left = Math.random()*100+'%';
             p.style.animationDelay = Math.random()*18+'s';
             p.style.animationDuration = (12+Math.random()*10)+'s';
-            p.style.fontSize = (0.8+Math.random()*0.8)+'rem';
             pC.appendChild(p);
         }
 
@@ -1019,7 +1296,8 @@
         function checkFIB(n,ans) {
             const inp=document.getElementById('fib-'+n), fb=document.getElementById('fib-fb-'+n);
             const u=inp.value.trim().toLowerCase().replace(/[-\s]/g,''), a=ans.toLowerCase().replace(/[-\s]/g,'');
-            const ok=u===a||u.includes(a)||a.includes(u);
+            if(u.length < 2){fb.innerHTML='⚠️ Type an answer first!';fb.style.color='var(--mail-yellow)';return;}
+            const ok=u===a||(u.length>=2 && a.includes(u))||(u.length>=2 && u.includes(a));
             gs.total++;
             if(ok){gs.correct++;gs.streak++;gs.xp+=5;inp.style.borderColor='var(--success)';inp.style.background='rgba(0,200,81,0.1)';fb.innerHTML='✅ Correct! +5 XP';fb.style.color='var(--success)';}
             else{gs.streak=0;inp.style.borderColor='var(--error)';inp.style.background='rgba(255,68,68,0.1)';fb.innerHTML='❌ Answer: '+ans;fb.style.color='var(--error)';}
@@ -1283,6 +1561,164 @@
         const confStyle = document.createElement('style');
         confStyle.textContent = '@keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1;}100%{transform:translateY(100vh) rotate(720deg);opacity:0;}} @keyframes redFlash{0%{opacity:1;}100%{opacity:0;}}';
         document.head.appendChild(confStyle);
+
+        // ===== FUN ZONE FUNCTIONS =====
+        function revealJoke(card) {
+            const ans = card.querySelector('.joke-a');
+            const tap = card.querySelector('.joke-tap');
+            if(ans.classList.contains('show')) return;
+            ans.classList.add('show');
+            tap.classList.add('hide');
+            gs.xp += 2;
+            updateStats();
+        }
+
+        function checkEmoji(num, answer) {
+            const inp = document.getElementById('eq-'+num);
+            const fb = document.getElementById('eq-fb-'+num);
+            const u = inp.value.trim().toLowerCase().replace(/\s/g,'');
+            const a = answer.toLowerCase();
+            if(u.length < 2){ fb.textContent = '⚠️ Type an answer first!'; fb.style.color = 'var(--mail-yellow)'; return; }
+            const ok = u === a || (u.length >= 2 && a.includes(u)) || (u.length >= 2 && u.includes(a));
+            if(ok) {
+                gs.xp += 5; gs.correct++; gs.total++; gs.streak++;
+                inp.style.borderColor = 'var(--success)'; inp.style.background = 'rgba(0,200,81,0.1)';
+                fb.textContent = '✅ Correct! +5 XP'; fb.style.color = 'var(--success)';
+            } else {
+                gs.total++; gs.streak = 0;
+                inp.style.borderColor = 'var(--error)'; inp.style.background = 'rgba(255,68,68,0.1)';
+                fb.textContent = '❌ Answer: ' + answer; fb.style.color = 'var(--error)';
+            }
+            updateStats();
+        }
+
+        // ===== POP THE EMAILS MINI-GAME =====
+        let popCount = 0;
+        let popTimer = null;
+        let popTimeLeft = 30;
+        let popGameActive = false;
+        const popEmojis = ['📧','📬','📨','📮','💌','✉️','📎','📤','📥','@','🔑','💻'];
+
+        function startPopGame() {
+            const arena = document.getElementById('pop-arena');
+            const msg = document.getElementById('pop-msg');
+            const result = document.getElementById('pop-result');
+            const btn = document.getElementById('pop-start-btn');
+
+            // Reset
+            popCount = 0;
+            popTimeLeft = 30;
+            popGameActive = true;
+            document.getElementById('pop-count').textContent = '0';
+            document.getElementById('pop-timer').textContent = '30';
+            result.style.display = 'none';
+            msg.style.display = 'none';
+            btn.style.display = 'none';
+            arena.innerHTML = '';
+            arena.appendChild(msg);
+
+            // Spawn targets
+            const spawnInterval = setInterval(() => {
+                if (!popGameActive) { clearInterval(spawnInterval); return; }
+                spawnPopTarget(arena);
+            }, 600);
+
+            // Initial burst
+            for(let i=0;i<4;i++) setTimeout(()=>spawnPopTarget(arena), i*150);
+
+            // Timer
+            popTimer = setInterval(() => {
+                popTimeLeft--;
+                document.getElementById('pop-timer').textContent = popTimeLeft;
+                if(popTimeLeft <= 5) document.getElementById('pop-timer').style.color = 'var(--mail-red)';
+                if(popTimeLeft <= 0) {
+                    clearInterval(popTimer);
+                    clearInterval(spawnInterval);
+                    popGameActive = false;
+                    // Show results
+                    arena.innerHTML = '';
+                    arena.appendChild(msg);
+                    msg.style.display = 'block';
+                    msg.innerHTML = '🎉 Game Over!';
+                    document.getElementById('pop-final').textContent = popCount;
+                    result.style.display = 'block';
+                    btn.style.display = 'inline-flex';
+                    document.getElementById('pop-timer').style.color = 'var(--mail-orange)';
+                }
+            }, 1000);
+        }
+
+        function spawnPopTarget(arena) {
+            if(!popGameActive) return;
+            const t = document.createElement('div');
+            const emoji = popEmojis[Math.floor(Math.random()*popEmojis.length)];
+            const size = 38 + Math.random()*20;
+            const maxX = arena.clientWidth - size - 10;
+            const maxY = arena.clientHeight - size - 10;
+            t.textContent = emoji;
+            t.style.cssText = `
+                position:absolute;
+                left:${10+Math.random()*maxX}px;
+                top:${10+Math.random()*maxY}px;
+                width:${size}px; height:${size}px;
+                display:flex; align-items:center; justify-content:center;
+                font-size:${size*0.55}px;
+                background:rgba(66,133,244,0.15);
+                border:2px solid rgba(66,133,244,0.4);
+                border-radius:50%;
+                cursor:pointer;
+                animation:popTargetAppear 0.3s cubic-bezier(0.34,1.56,0.64,1);
+                transition:transform 0.1s;
+                user-select:none; -webkit-user-select:none;
+                -webkit-tap-highlight-color:transparent;
+            `;
+
+            function handlePop(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                if(!popGameActive) return;
+                popCount++;
+                gs.xp += 1;
+                updateStats();
+                document.getElementById('pop-count').textContent = popCount;
+
+                // Pop animation
+                t.style.transform = 'scale(1.8)';
+                t.style.opacity = '0';
+                t.style.pointerEvents = 'none';
+
+                // Float score
+                const rect = t.getBoundingClientRect();
+                const s = document.createElement('div');
+                s.classList.add('pop-score');
+                s.textContent = '+1 ⭐';
+                s.style.left = rect.left + rect.width/2 + 'px';
+                s.style.top = rect.top + 'px';
+                document.body.appendChild(s);
+                setTimeout(()=>s.remove(), 1100);
+
+                setTimeout(()=>t.remove(), 200);
+            }
+
+            t.addEventListener('click', handlePop);
+            t.addEventListener('touchstart', handlePop, {passive:false});
+            arena.appendChild(t);
+
+            // Auto-remove after 2.5-4 seconds if not popped
+            const lifespan = 2500 + Math.random()*1500;
+            setTimeout(() => {
+                if(t.parentNode && popGameActive) {
+                    t.style.opacity = '0';
+                    t.style.transform = 'scale(0.3)';
+                    setTimeout(()=>t.remove(), 300);
+                }
+            }, lifespan);
+        }
+
+        // Add pop target animation
+        const popTargetStyle = document.createElement('style');
+        popTargetStyle.textContent = '@keyframes popTargetAppear{from{transform:scale(0) rotate(-90deg);opacity:0;}to{transform:scale(1) rotate(0);opacity:1;}}';
+        document.head.appendChild(popTargetStyle);
     </script>
 </body>
 </html>
